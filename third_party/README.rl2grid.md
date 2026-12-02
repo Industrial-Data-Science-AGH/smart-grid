@@ -1,7 +1,7 @@
 # Vendored: RL2Grid
 
 - URL: <https://github.com/emarche/RL2Grid>
-- Revision: 6cd81a1426422feffcd997a51b16d2f6e4f49e00
+- Revision: c167c5d1e469aafce23f771cec3e05b1f4fc6a19
 - Update mechanism: Manual, git subtree --squash (see below)
 - License: MIT, see LICENSE
 - Description: RL baselines for Grid2Op power-grid control; our training runs build on it.
