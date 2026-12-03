@@ -1,0 +1,41 @@
+name: Harness component
+description: Build or extend one component of the experiment harness.
+labels: ["harness"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Which planned experiment needs this, and what it can't do without it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What the component does and how other code will use it (functions, inputs, outputs). List what is out of scope.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Verifiable checks that the work is complete.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+
+  - type: textarea
+    id: questions
+    attributes:
+      label: Open questions
+      description: Decisions not yet made, and references worth reading first.
+
+  - type: input
+    id: depends
+    attributes:
+      label: Depends on
+      description: Issues that must be completed first, e.g. #12.
