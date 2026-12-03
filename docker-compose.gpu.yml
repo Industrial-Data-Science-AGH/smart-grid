@@ -1,0 +1,15 @@
+# Local/optional GPU overlay for the `dev` service (keeps docker-compose.yml CPU-safe for CI).
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d dev
+# Or in VS Code: Dev Containers -> select "Smart Grid (CUDA GPU)".
+
+services:
+  dev:
+    shm_size: "4gb"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

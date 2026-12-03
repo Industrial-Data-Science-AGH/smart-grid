@@ -1,0 +1,20 @@
+{
+  "name": "Smart Grid (CUDA GPU)",
+  "dockerComposeFile": ["../../docker-compose.yml", "../../docker-compose.gpu.yml"],
+  "service": "dev",
+  "workspaceFolder": "/app/workspace",
+  "remoteUser": "nonroot",
+  "updateRemoteUserUID": true,
+  "updateContentCommand": "uv sync --locked $SYNC_EXTRAS && python scripts/setup_action_spaces.py",
+  "postStartCommand": "uv sync --locked $SYNC_EXTRAS && (bash scripts/check-devcontainer.sh || echo 'environment check failed, see above')",
+  "forwardPorts": [8888, 8501],
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-toolsai.jupyter", "tamasfe.even-better-toml"],
+      "settings": {
+        "python.defaultInterpreterPath": "/app/workspace/.venv/bin/python",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
