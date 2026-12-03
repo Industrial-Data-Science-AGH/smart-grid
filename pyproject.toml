@@ -56,6 +56,19 @@ kaggle = ["kaggle"]
 requires = ["uv_build>=0.13.1,<0.14"]    # match your uv
 build-backend = "uv_build"
 
+[tool.pyright]
+# This is for Pylance in the editor.
+# RL2Grid is put on sys.path at run time by core.rl2grid_importer.ensure_on_path().
+# Only the files that call it may import its top-level packages (alg, common, env).
+# every module that imports rl2grid's top level names directly must live in src/core/rl2grid_dep.
+# every such module must also call importer.ensure_on_path beforehand.
+# Downstream modules that import those modules mentioned are exempt from the above and may live elsewhere.
+executionEnvironments = [
+    { root = "scripts", extraPaths = ["third_party/RL2Grid"] },
+    { root = "src/core/rl2grid_dep", extraPaths = ["third_party/RL2Grid"] },
+    { root = "src" },
+]
+
 [tool.uv]
 # this restricts uv.lock to be platform-dependent
 environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
