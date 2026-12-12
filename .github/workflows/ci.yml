@@ -33,7 +33,7 @@ jobs:
         run: uv sync --frozen --group dev
 
       - name: Check lint (ruff)
-        run: uv run check src scripts test
+        run: uv run ruff check src scripts test
 
       - name: Check formatting (ruff)
         run: uv run ruff format --check src scripts test
