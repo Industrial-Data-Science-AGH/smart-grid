@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Lint, Format & Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      MPLBACKEND: Agg
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@10
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen --group dev
+
+      - name: Check lint (ruff)
+        run: uv run check src scripts test
+
+      - name: Check formatting (ruff)
+        run: uv run ruff format --check src scripts test
+
+      - name: Run tests (pytest)
+        run: uv run pytest || [ $? -eq 5]
+        # Exit code 5 means pytest ran cleanly but collected 0 tests
