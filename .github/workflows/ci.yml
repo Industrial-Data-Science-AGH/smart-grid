@@ -33,10 +33,10 @@ jobs:
         run: uv sync --frozen --group dev
 
       - name: Check lint (ruff)
-        run: uv run ruff check src scripts test
+        run: uv run ruff check src scripts tests
 
       - name: Check formatting (ruff)
-        run: uv run ruff format --check src scripts test
+        run: uv run ruff format --check src scripts tests
 
       - name: Run tests (pytest)
         run: uv run pytest || [ $? -eq 5]
