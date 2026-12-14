@@ -86,6 +86,27 @@ docker compose exec dev bash -c 'uv sync --locked $SYNC_EXTRAS && python scripts
 docker compose exec dev python -c "import torch; print(torch.cuda.get_device_name())"
 ```
 
+### Running a PyTorch model on CPU or CUDA
+
+With a Torch extra installed, `core.device` selects CUDA when available and falls back
+to CPU. This example assumes you have created a matching `model` and an `inputs` tensor.
+
+```python
+import torch
+
+from core.device import bf16_autocast, load_checkpoint, resolve_device
+
+device = resolve_device()  # Use resolve_device("cpu") to force CPU.
+model = load_checkpoint(model, "weights.pt", device=device).eval()
+with torch.inference_mode(), bf16_autocast(device):
+    predictions = model(inputs.to(device))
+```
+
+For an in-memory model, use `model.to(device)` directly. For a checkpoint containing
+several entries, pass the weights key, e.g. `state_key="model_state_dict"`. Loading
+restores the model weights only. Keep `allow_pickle=False` unless a trusted legacy
+checkpoint requires it. Omit `bf16_autocast` to keep the model's original precision.
+
 ## Project Structure
 
 - **`core/`** – main Python package with the project’s implementation  
