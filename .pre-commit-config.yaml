@@ -30,6 +30,7 @@ repos:
         exclude: ^third_party/
 
       - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
         exclude: ^third_party/
 
   - repo: local
