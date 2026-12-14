@@ -72,6 +72,20 @@ best practices/gotchas:
 
     It’s cloned and run once per container creation, as `nonroot`, with no sudo and no prompts, so install user-level things only (`~/.local/bin`, `~/.bashrc`).
 
+### Optional NVIDIA GPU support
+
+On a host with GPU access enabled in Docker, select **Smart Grid (CUDA GPU)** in
+VS Code Dev Containers. The GPU configuration defaults to `--extra cuda-rl`.
+If you set `SYNC_EXTRAS` in `.env`, that value takes precedence.
+
+To use the same setup from a terminal, run the following from the repository root.
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d dev
+docker compose exec dev bash -c 'uv sync --locked $SYNC_EXTRAS && python scripts/setup_action_spaces.py'
+docker compose exec dev python -c "import torch; print(torch.cuda.get_device_name())"
+```
+
 ## Project Structure
 
 - **`core/`** – main Python package with the project’s implementation  
