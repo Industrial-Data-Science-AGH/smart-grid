@@ -83,8 +83,8 @@ best practices/gotchas:
 **dotfiles** (personal shell setup, e.g. oh-my-posh): keep a public git repo with an executable `install.sh`, then in VS Code user settings set:
 
     ```json
-      "dotfiles.repository": "https://github.com/<you>/dotfiles",
-      "dotfiles.targetPath": "~/dotfiles",
+      "dotfiles.repository": "https://github.com/<you>/dotfiles",  
+      "dotfiles.targetPath": "~/dotfiles",  
       "dotfiles.installCommand": "install.sh"
     ```
 
@@ -92,21 +92,21 @@ best practices/gotchas:
 
 ## Project Structure
 
-- **`core/`** – main Python package with the project’s implementation
-  - **`core/envs/`** – environment wrappers around Grid2Op, configuration and registration of environments
-  - **`core/agents/`** – agent interfaces and implementations (baseline agents, RL agents, heuristics)
-  - **`core/training/`** – training loops, callbacks (logging, checkpointing), and integration with configs
-  - **`core/evaluation/`** – evaluation pipelines, metrics, and reporting utilities
-  - **`core/utils/`** – shared helpers (logging, seeding, config loading, path utilities, etc.)
-  - **`core/scripts/`** – Python entrypoints for running training/evaluation (e.g. `train_agent.py`, `evaluate_agent.py`)
+- **`core/`** – main Python package with the project’s implementation  
+  - **`core/envs/`** – environment wrappers around Grid2Op, configuration and registration of environments  
+  - **`core/agents/`** – agent interfaces and implementations (baseline agents, RL agents, heuristics)  
+  - **`core/training/`** – training loops, callbacks (logging, checkpointing), and integration with configs  
+  - **`core/evaluation/`** – evaluation pipelines, metrics, and reporting utilities  
+  - **`core/utils/`** – shared helpers (logging, seeding, config loading, path utilities, etc.)  
+  - **`core/scripts/`** – Python entrypoints for running training/evaluation (e.g. `train_agent.py`, `evaluate_agent.py`)  
   - **`core/tests/`** – tests for the modules inside `core/` (unit and integration tests)
 
-- **`sandboxes/`** – transient notebooks, prototyping scripts, and exploratory analysis.
+- **`sandboxes/`** – transient notebooks, prototyping scripts, and exploratory analysis.  
   Use this for experiments that are **not** yet production-ready; once stabilized, code should be promoted into `core/`.
 
-- **Root files**
-  - **`README.md`** – main documentation and quickstart
-  - **`pyproject.toml`** – Python dependencies and project metadata (managed via `uv`)
+- **Root files**  
+  - **`README.md`** – main documentation and quickstart  
+  - **`pyproject.toml`** – Python dependencies and project metadata (managed via `uv`)  
   - **`Dockerfile` / `docker-compose.yml`** (planned) – containerized development and execution environment
 
 ## **Contributing Guidelines**
