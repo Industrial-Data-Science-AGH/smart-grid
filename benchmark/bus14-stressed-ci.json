@@ -1,0 +1,18 @@
+{
+  "name": "bus14-stressed-ci-v1",
+  "dataset": "l2rpn_case14_sandbox",
+  "thermal_limit_scale": 0.85,
+  "test_scenarios": [
+    "0002"
+  ],
+  "env_seeds": [
+    0
+  ],
+  "episode_steps": 32,
+  "test_data": true,
+  "split_seed": 42,
+  "train_scenarios": [
+    "0000",
+    "0001"
+  ]
+}
