@@ -1,0 +1,31 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+        exclude: ^(third_party|sandboxes)/
+
+      - id: ruff-format
+        exclude: ^(third_party|sandboxes)/
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=5000]
+
+      - id: detect-private-key
+
+      - id: check-merge-conflict
+        args: [--assume-in-merge]
+        exclude: ^third_party/
+
+      - id: check-yaml
+        exclude: ^third_party/
+
+      - id: end-of-file-fixer
+        exclude: ^third_party/
+
+      - id: trailing-whitespace
+        exclude: ^third_party/
