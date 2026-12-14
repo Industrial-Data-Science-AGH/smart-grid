@@ -20,7 +20,7 @@
 #   - There is deliberately no plain `rl` extra. Stable-Baselines3 depends on
 #     torch, and without a torch extra uv would fetch PyPI's default CUDA build.\
 #   - uv pip list | grep -iE torch
-#   - commit uv.lock, .python-version, pyproject.toml 
+#   - commit uv.lock, .python-version, pyproject.toml
 
 [project]
 name = "smart-grid"
@@ -97,7 +97,7 @@ constraint-dependencies = [
     "gymnasium==0.29.1",    # RL2Grid's pin; gymnasium 1.x changed vector envs and wrappers
     "torch>=2.2,<2.10",     # RL2Grid's tested range; below are emergent, conservative pins, not from rl2grid
     "pandas<3",             # pandas 3 breaks Grid2Op 1.11's power-flow setup (this is  related to pandapower 2.14). Still breaks on Grid2Op 1.12.1 on lightsim2grid.
-    
+
 ] # MISSING (not needed at grid2op=1.12.1):
 # "numpy < 2"            # Grid2Op 1.11 pulls pandapower 2.14, which uses numpy.Inf (gone in numpy 2)
 # "setuptools<81"        # Grid2Op 1.11 imports pkg_resources
@@ -127,5 +127,7 @@ explicit = true
 
 [dependency-groups]
 dev = [
+    "nbstripout>=0.9.2",
+    "pre-commit>=4.7.0",
     "pytest>=9.2.0",
 ]

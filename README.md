@@ -32,6 +32,24 @@ how to develop using devcontainers (in vscode):
 - at proj root: ctrl+shift+P : “Dev Containers: Rebuild and Reopen in Container”
 - ctrl+shift+P: Create New Terminal (With Profile): bash
 
+### Git hooks
+
+Run once per clone inside the dev container:
+
+```bash
+bash scripts/setup-git-hooks.sh
+```
+
+This installs pre-commit hooks and configures notebook output filtering.
+
+- Ruff linting and formatting (excluding `third_party/` and `sandboxes/`).
+- File size limit (5000 KB), private key and merge conflict detection.
+- YAML validation and whitespace cleanup.
+- Notebook outputs in `sandboxes/` are stripped when staging, while local outputs are preserved.
+
+If hooks modify files, review and stage the changes before committing again.
+To run checks manually, use `uv run pre-commit run`.
+
 known issues:
 
 best practices/gotchas:
