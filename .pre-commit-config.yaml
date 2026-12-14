@@ -7,6 +7,7 @@ repos:
         exclude: ^(third_party|sandboxes)/
 
       - id: ruff-format
+        types_or: [python, pyi, jupyter]
         exclude: ^(third_party|sandboxes)/
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
