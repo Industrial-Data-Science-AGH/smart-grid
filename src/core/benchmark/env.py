@@ -67,6 +67,22 @@ def make_env(split: str, config: BenchmarkConfig | None = None):
     return env
 
 
+def load_bus14_actions(n_actions: int = 50) -> np.ndarray:
+    """Return action vectors in the same index order for training and evaluation."""
+    with (
+        ZipFile(importer.path() / "env/action_spaces.zip") as archive,
+        archive.open("action_spaces/bus14_action_space.npy") as file,
+    ):
+        actions = np.load(file)
+    if not 1 <= n_actions <= len(actions):
+        raise ValueError(f"n_actions must be between 1 and {len(actions)}")
+
+    # The first 50 actions match RL2Grid difficulty 0 and keep exploration manageable.
+    # They include one no-op, 45 busbar changes and 4 line switches. A later experiment
+    # could compare survival with all 209 actions at the same training budget.
+    return actions[:n_actions]
+
+
 def make_gym_env(
     split: str,
     n_actions: int = 50,
@@ -80,21 +96,12 @@ def make_gym_env(
     config = config or load_config()
     if config.dataset != "l2rpn_case14_sandbox":
         raise ValueError("The bus14 actions require l2rpn_case14_sandbox")
-    with (
-        ZipFile(importer.path() / "env/action_spaces.zip") as archive,
-        archive.open("action_spaces/bus14_action_space.npy") as file,
-    ):
-        actions = np.load(file)
-    if not 1 <= n_actions <= len(actions):
-        raise ValueError(f"n_actions must be between 1 and {len(actions)}")
+    actions = load_bus14_actions(n_actions)
 
     with make_env(split, config) as env:
         obs = BoxGymObsSpace(env.observation_space, attr_to_keep=obs_attrs)
-        # The first 50 actions match RL2Grid difficulty 0 and keep exploration manageable.
-        # They include one no-op, 45 busbar changes and 4 line switches. A later experiment
-        # could compare survival with all 209 actions at the same training budget.
-        act = DiscreteActSpace(env.action_space, action_list=actions[:n_actions])
-        inner = GymEnv(env, shuffle_chronics=False)
+        act = DiscreteActSpace(env.action_space, action_list=actions)
+        inner = GymEnv(env, shuffle_chronics=split == "train")
 
     # GymEnv owns a copy. Keep its converters internal so SB3 saves only plain spaces.
     inner.init_env.set_id(0)
