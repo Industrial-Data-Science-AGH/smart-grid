@@ -1,3 +1,5 @@
+from typing import cast
+
 import numpy as np
 
 
@@ -28,6 +30,10 @@ def bootstrap_ci(
         means[i] = resample.mean()
 
     tail = (1 - confidence_level) / 2
-    low, high = np.quantile(means, [tail, 1 - tail])
 
-    return float(low), float(high)
+    quantiles = np.quantile(means, [tail, 1.0 - tail])
+    low, high = float(cast(np.float64, quantiles[0])), float(
+        cast(np.float64, quantiles[1])
+    )
+
+    return low, high
