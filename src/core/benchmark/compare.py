@@ -1,6 +1,13 @@
+from pathlib import Path
 from typing import cast
 
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
 
 
 def bootstrap_ci(
@@ -75,3 +82,31 @@ def to_markdown(rows: list[dict[str, str | float | int]]) -> str:
     return "\n".join(
         [format_row(header_cells), seperator, *(format_row(row) for row in data)]
     )
+
+
+def plot(rows: list[dict[str, str | float | int]], out: str | Path):
+    if not rows:
+        raise ValueError("rows must not be empty")
+
+    agents = [row["agent"] for row in rows]
+    means = [row["mean_survival"] for row in rows]
+
+    errors = [
+        [
+            cast(float, row["mean_survival"]) - cast(float, row["ci_low"])
+            for row in rows
+        ],
+        [
+            cast(float, row["ci_high"]) - cast(float, row["mean_survival"])
+            for row in rows
+        ],
+    ]
+
+    fig, ax = plt.subplots()
+    _ = ax.errorbar(agents, means, yerr=errors, fmt="o", capsize=4)
+    _ = ax.set_ylabel("Mean Survival")
+    _ = ax.set_ylim(0, 1)
+    _ = ax.set_title("Agent comparison")
+    fig.tight_layout()
+    fig.savefig(str(out))
+    plt.close(fig)
