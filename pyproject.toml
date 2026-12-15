@@ -149,6 +149,11 @@ name = "pytorch-cuda"
 url = "https://download.pytorch.org/whl/cu126"
 explicit = true
 
+[tool.pytest.ini_options]
+# limit test path to ./tests
+testpaths = ["tests"]
+pythonpath = ["."]
+
 [tool.ruff]
 # Bump it from default 88 to 100
 # It's unlikely that anybody uses a viewport narrower than 100 characters, and
