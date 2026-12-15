@@ -45,7 +45,9 @@ def apply_benchmark(env, config: BenchmarkConfig, split: str) -> None:
     params.MAX_LINE_STATUS_CHANGED = 1
     env.change_parameters(params)
     env.set_thermal_limit(env.get_thermal_limit() * config.thermal_limit_scale)
-    env.set_max_iter(config.episode_steps)
+    # Training can use the entire scenario. Only evaluation has a fixed step budget.
+    if split == "test":
+        env.set_max_iter(config.episode_steps)
     env.set_id(0)
     env.reset()
 
