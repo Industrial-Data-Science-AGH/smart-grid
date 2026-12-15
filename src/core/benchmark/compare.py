@@ -37,3 +37,41 @@ def bootstrap_ci(
     )
 
     return low, high
+
+
+def table(results):
+    # TODO: Implement
+    pass
+
+
+def to_markdown(rows: list[dict[str, str | float | int]]) -> str:
+    """Assuming a 'rows' format, as there is no current implementation"""
+
+    if not rows:
+        return ""
+
+    headers = list(rows[0])
+
+    if any(list(row) != headers for row in rows):
+        raise ValueError("all rows must have the same keys in the same order")
+
+    def cell(value: object) -> str:
+        return str(value).replace("|", r"\|").replace("\n", "<br>")
+
+    data = [[cell(row[header]) for header in headers] for row in rows]
+    header_cells = [cell(header) for header in headers]
+
+    widths = [
+        max(len(header_cells[i]), *(len(row[i]) for row in data))
+        for i in range(len(headers))
+    ]
+
+    def format_row(values: list[str]) -> str:
+        padded = [value.ljust(width) for value, width in zip(values, widths)]
+        return "| " + " | ".join(padded) + " |"
+
+    seperator = "| " + " | ".join("-" * width for width in widths) + " |"
+
+    return "\n".join(
+        [format_row(header_cells), seperator, *(format_row(row) for row in data)]
+    )
