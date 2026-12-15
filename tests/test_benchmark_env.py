@@ -15,6 +15,8 @@ CI = load_config(DEFAULT_CONFIG.with_name("bus14-stressed-ci.json"))
 def test_stressed_splits():
     with grid2op.make(CI.dataset, test=True, backend=lightsim.LightSimBackend()) as base:
         expected = base.get_thermal_limit() * CI.thermal_limit_scale
+        full_steps = base.max_episode_duration()
+        assert full_steps > CI.episode_steps
 
     for split, names in [("train", {"0000", "0001"}), ("test", {"0002"})]:
         with make_env(split, CI) as env:
@@ -22,10 +24,12 @@ def test_stressed_splits():
             assert {Path(p).name for p in chronics.available_chronics()} == names
             assert chronics.get_name() in names
             assert env.parameters.MAX_SUB_CHANGED == env.parameters.MAX_LINE_STATUS_CHANGED == 1
-            assert env.max_episode_duration() == CI.episode_steps
+            expected_steps = CI.episode_steps if split == "test" else full_steps
+            assert env.max_episode_duration() == expected_steps
             for _ in range(3):
                 env.reset()
                 assert chronics.get_name() in names
+                assert env.max_episode_duration() == expected_steps
                 np.testing.assert_allclose(env.get_thermal_limit(), expected)
 
             other = "0002" if split == "train" else "0000"
