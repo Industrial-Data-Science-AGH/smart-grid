@@ -86,10 +86,23 @@ docker compose exec dev bash -c 'uv sync --locked $SYNC_EXTRAS && python scripts
 docker compose exec dev python -c "import torch; print(torch.cuda.get_device_name())"
 ```
 
-### Running a PyTorch model on CPU or CUDA
+### Apple Silicon GPU (experimental)
 
-With a Torch extra installed, `core.device` selects CUDA when available and falls back
-to CPU. This example assumes you have created a matching `model` and an `inputs` tensor.
+Run these commands in a native macOS terminal. The Linux devcontainer cannot use Metal.
+On macOS, the `cpu` extra installs the standard PyPI build of PyTorch with MPS support.
+
+```bash
+uv sync --locked --extra cpu
+uv run --no-sync python -c "from core.device import resolve_device; print(resolve_device())"
+```
+
+Expect `mps` on a supported Mac. Use `resolve_device("cpu")` if a model needs operations
+unavailable on MPS. The BF16 helper leaves MPS precision unchanged.
+
+### Running a PyTorch model on CPU, CUDA or MPS
+
+With a Torch extra installed, `core.device` selects CUDA first, then Apple MPS, then CPU.
+This example assumes you have created a matching `model` and an `inputs` tensor.
 
 ```python
 import torch

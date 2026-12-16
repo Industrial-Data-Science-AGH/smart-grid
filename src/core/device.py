@@ -1,4 +1,4 @@
-"""Optional PyTorch helpers for CPU and CUDA training and inference."""
+"""Optional PyTorch helpers for CPU, CUDA and Apple MPS training and inference."""
 
 from contextlib import nullcontext
 from pathlib import Path
@@ -7,9 +7,11 @@ import torch
 
 
 def resolve_device(device: str | torch.device = "auto") -> torch.device:
-    """Prefer CUDA when available. Pass "cpu" to force CPU or "cuda:1" for a specific GPU."""
+    """Prefer CUDA, then Apple MPS, then CPU. Explicit device selections take precedence."""
     if device == "auto":
-        return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        if torch.cuda.is_available():
+            return torch.device("cuda")
+        return torch.device("mps" if torch.backends.mps.is_available() else "cpu")
     return torch.device(device)
 
 
