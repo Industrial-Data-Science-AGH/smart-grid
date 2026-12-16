@@ -1,4 +1,4 @@
-# CRITICAL: environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+# CRITICAL: environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'", "sys_platform == 'darwin' and platform_machine == 'arm64'"]
 #
 # ml-stack: notebook environment for RL (Grid2Op) and deep-learning experiments.
 #
@@ -14,6 +14,11 @@
 # purposes only for now. The CUDA version is a placeholder until a compute
 # provider is chosen, and nobody has tested these extras on a GPU yet.
 # The version lives in one place: the `pytorch-cuda` index URL at the bottom.
+#
+# macOS (darwin/arm64): only plain `uv sync` (base + dev tooling) is officially
+# supported; running project code natively is untested and unsupported. The torch
+# extras do resolve on macOS, but `--extra cuda*` quietly installs the same PyPI
+# torch build as `--extra cpu*`.
 #
 # Notes:
 #   - Don't use --all-extras: the torch extras are mutually exclusive.
@@ -93,7 +98,10 @@ executionEnvironments = [
 
 [tool.uv]
 # this restricts uv.lock to be platform-dependent
-environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+environments = [
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
 # The torch extras pull from different indexes, so they can't coexist.
 conflicts = [
   [
@@ -132,10 +140,10 @@ module-name = "core" # module-root defaults to "src"
 
 [tool.uv.sources]
 torch = [
-  { index = "pytorch-cpu", extra = "cpu" },
-  { index = "pytorch-cpu", extra = "cpu-rl" },
-  { index = "pytorch-cuda", extra = "cuda" },
-  { index = "pytorch-cuda", extra = "cuda-rl" },
+  { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform == 'linux'" },
+  { index = "pytorch-cpu", extra = "cpu-rl", marker = "sys_platform == 'linux'" },
+  { index = "pytorch-cuda", extra = "cuda", marker = "sys_platform == 'linux'" },
+  { index = "pytorch-cuda", extra = "cuda-rl", marker = "sys_platform == 'linux'" },
 ]
 
 [[tool.uv.index]]
