@@ -33,12 +33,12 @@ version = "0.1.0"
 description = "Notebook environment for RL and deep-learning experiments"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "ipykernel",
-    "jupyter",
-    "matplotlib",
-    "numpy",
-    "scikit-learn",
-    "seaborn",
+  "ipykernel",
+  "jupyter",
+  "matplotlib",
+  "numpy",
+  "scikit-learn",
+  "seaborn",
 ]
 
 [project.optional-dependencies]
@@ -46,8 +46,26 @@ dependencies = [
 # also lists that package, so the RL stack is repeated in each -rl variant.
 cpu = ["torch"]
 cuda = ["torch"]
-cpu-rl = ["torch", "grid2op", "lightsim2grid", "gymnasium", "stable-baselines3", "wandb", "tensorboard", "mlflow"]
-cuda-rl = ["torch", "grid2op", "lightsim2grid", "gymnasium", "stable-baselines3", "wandb", "tensorboard", "mlflow"]
+cpu-rl = [
+  "torch",
+  "grid2op",
+  "lightsim2grid",
+  "gymnasium",
+  "stable-baselines3",
+  "wandb",
+  "tensorboard",
+  "mlflow",
+]
+cuda-rl = [
+  "torch",
+  "grid2op",
+  "lightsim2grid",
+  "gymnasium",
+  "stable-baselines3",
+  "wandb",
+  "tensorboard",
+  "mlflow",
+]
 
 # Feature extra: combines freely with any one torch extra.
 kaggle = ["kaggle"]
@@ -58,7 +76,7 @@ kaggle = ["kaggle"]
 # package = false
 
 [build-system]
-requires = ["uv_build>=0.13.1,<0.14"]    # match your uv
+requires = ["uv_build>=0.13.1,<0.14"] # match your uv
 build-backend = "uv_build"
 
 [tool.pyright]
@@ -69,24 +87,30 @@ build-backend = "uv_build"
 # every such module must also call importer.ensure_on_path beforehand.
 # Downstream modules that import those modules mentioned are exempt from the above and may live elsewhere.
 executionEnvironments = [
-    { root = "scripts", extraPaths = ["third_party/RL2Grid"] },
-    { root = "src/core/rl2grid_dep", extraPaths = ["third_party/RL2Grid"] },
-    { root = "src" },
+  { root = "scripts", extraPaths = [
+    "third_party/RL2Grid",
+  ] },
+  { root = "src/core/rl2grid_dep", extraPaths = [
+    "third_party/RL2Grid",
+  ] },
+  { root = "src" },
 ]
 
 [tool.uv]
 # this restricts uv.lock to be platform-dependent
 environments = [
-    "sys_platform == 'linux' and platform_machine == 'x86_64'",
-    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
 ]
 # The torch extras pull from different indexes, so they can't coexist.
-conflicts = [[
+conflicts = [
+  [
     { extra = "cpu" },
     { extra = "cuda" },
     { extra = "cpu-rl" },
     { extra = "cuda-rl" },
-]]
+  ],
+]
 
 # Versions RL2Grid was tested with (third_party/RL2Grid/setup.py and conda_env.yml),
 # plus what those old versions need to run. Applies to every extra.
@@ -100,26 +124,26 @@ conflicts = [[
 #    ...
 
 constraint-dependencies = [
-    "grid2op==1.12.6",      # 1.12.6 (14 Oct 2026) was not tested by RL2Grid, but it contains an important fix for downloads of prepackaged datasets
-    "lightsim2grid==1.3.1", # current; again not tested by RL2Grid
-    "gymnasium==0.29.1",    # RL2Grid's pin; gymnasium 1.x changed vector envs and wrappers
-    "torch>=2.2,<2.10",     # RL2Grid's tested range; below are emergent, conservative pins, not from rl2grid
-    "pandas<3",             # pandas 3 breaks Grid2Op 1.11's power-flow setup (this is  related to pandapower 2.14). Still breaks on Grid2Op 1.12.1 on lightsim2grid.
-    
+  "grid2op==1.12.6",      # 1.12.6 (14 Oct 2026) was not tested by RL2Grid, but it contains an important fix for downloads of prepackaged datasets
+  "lightsim2grid==1.3.1", # current; again not tested by RL2Grid
+  "gymnasium==0.29.1",    # RL2Grid's pin; gymnasium 1.x changed vector envs and wrappers
+  "torch>=2.2,<2.10",     # RL2Grid's tested range; below are emergent, conservative pins, not from rl2grid
+  "pandas<3",             # pandas 3 breaks Grid2Op 1.11's power-flow setup (this is  related to pandapower 2.14). Still breaks on Grid2Op 1.12.1 on lightsim2grid.
+
 ] # MISSING (not needed at grid2op=1.12.1):
 # "numpy < 2"            # Grid2Op 1.11 pulls pandapower 2.14, which uses numpy.Inf (gone in numpy 2)
 # "setuptools<81"        # Grid2Op 1.11 imports pkg_resources
 
 # default module-name is  src/<project name, normalized>/
 [tool.uv.build-backend]
-module-name = "core"     # module-root defaults to "src"
+module-name = "core" # module-root defaults to "src"
 
 [tool.uv.sources]
 torch = [
-    { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform == 'linux'" },
-    { index = "pytorch-cpu", extra = "cpu-rl", marker = "sys_platform == 'linux'" },
-    { index = "pytorch-cuda", extra = "cuda", marker = "sys_platform == 'linux'" },
-    { index = "pytorch-cuda", extra = "cuda-rl", marker = "sys_platform == 'linux'" },
+  { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform == 'linux'" },
+  { index = "pytorch-cpu", extra = "cpu-rl", marker = "sys_platform == 'linux'" },
+  { index = "pytorch-cuda", extra = "cuda", marker = "sys_platform == 'linux'" },
+  { index = "pytorch-cuda", extra = "cuda-rl", marker = "sys_platform == 'linux'" },
 ]
 
 [[tool.uv.index]]
@@ -133,7 +157,32 @@ name = "pytorch-cuda"
 url = "https://download.pytorch.org/whl/cu126"
 explicit = true
 
-[dependency-groups]
-dev = [
-    "pytest>=9.2.0",
+[tool.pytest.ini_options]
+# limit test path to ./tests
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+# Bump it from default 88 to 100
+# It's unlikely that anybody uses a viewport narrower than 100 characters, and
+# this makes the code much more readable.
+line-length = 100
+extend-exclude = ["third_party", "sandboxes"]
+
+[tool.ruff.lint]
+# Using select to pin the rules - future updates might change them
+select = [
+  "E4",  # import style 
+  "E7",  # oneline multi statements, confusing comparisons
+  "E9",  # syntaxt or indent errors
+  "F",   # unused imports, variables and undefined names
+  "I",   # Import sorting and grouping
+  "UP",  # Outdated python syntax that can be modernized
+  "B",   # Bug-prone patterns (eg. mutable default args)
+  "SIM", # Code that can be simplfied
+  "C4",  # Inefficient or needlessly verbose comprehensions
 ]
+
+[dependency-groups]
+dev = ["pytest>=9.2.0", "ruff>=0.17.0"]
+# Is is necessary to pin the ruff version?
