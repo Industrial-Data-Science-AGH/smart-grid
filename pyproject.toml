@@ -15,6 +15,11 @@
 # provider is chosen, and nobody has tested these extras on a GPU yet.
 # The version lives in one place: the `pytorch-cuda` index URL at the bottom.
 #
+# macOS (darwin/arm64): only plain `uv sync` (base + dev tooling) is officially
+# supported; running project code natively is untested and unsupported. The torch
+# extras do resolve on macOS, but `--extra cuda*` quietly installs the same PyPI
+# torch build as `--extra cpu*`.
+#
 # Notes:
 #   - Don't use --all-extras: the torch extras are mutually exclusive.
 #   - There is deliberately no plain `rl` extra. Stable-Baselines3 depends on
