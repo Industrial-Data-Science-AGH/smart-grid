@@ -5,6 +5,8 @@ from typing import Any, cast
 import matplotlib
 
 matplotlib.use("Agg")
+from collections import defaultdict
+
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -74,7 +76,7 @@ def bootstrap_ci(
     return low, high
 
 
-def table(results: list[dict[str, Any]]) -> list[dict[str, str | float | int]]:
+def table(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """
     Take a list of benchmark results and return a list of rows ready to display as a table
     with fields: Mean Survival, 95% CI, Full Episodes, Steps at risk, Actions / Episode, ms / decision
@@ -83,23 +85,60 @@ def table(results: list[dict[str, Any]]) -> list[dict[str, str | float | int]]:
     Returns:
         rows: list of dicts with keys: agent, mean_survival, ci_low, ci_high, full_episodes, steps_at_risk, actions_per_episode, ms_per_decision
     """
+    groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     rows: list[dict[str, str | float | int]] = []
     for result in results:
-        row = {}
-        summary = result.get("summary", {})
-        episodes = result.get("episodes", [])
+        agent = result.get("agent")
+        if not isinstance(agent, str) or not agent:
+            raise ValueError("Each result must include a non-empty agent")
+        groups["agent"].append(result)
 
-        row["agent"] = result.get("agent", "")
-        row["mean_survival"] = summary.get("mean_survival", 0.0)
-        row["ci_low"], row["ci_high"] = bootstrap_ci(
-            [episode.get("survival", 0.0) for episode in episodes]
-        )
-        row["full_episodes"] = summary.get("full_episodes", 0)
-        row["steps_at_risk"] = summary.get("total_risk_steps", 0)
-        row["actions_per_episode"] = summary.get("actions_per_episode", 0.0)
-        row["ms_per_decision"] = summary.get("mean_decision_ms", 0.0)
+        rows: list[dict[str, Any]] = []
 
-        rows.append(row)
+        for agent, runs in sorted(groups.items()):
+            episodes = [episode for run in runs for episode in run.get("episodes", [])]
+
+            if not episodes:
+                raise ValueError(f"{agent} has no episode results")
+
+            # average run means so each input result contributes equally
+            run_mean_survivals = [
+                float(run["summary"]["mean_survival"]) for run in runs
+            ]
+
+            total_steps = sum(int(ep["steps_survived"]) for ep in episodes)
+            total_actions: int = sum(int(ep["actions_taken"]) for ep in episodes)
+
+            ci_low, ci_high = bootstrap_ci([float(ep["survival"]) for ep in episodes])
+
+            rows.append(
+                {
+                    "agent": agent,
+                    "runs": len(runs),
+                    "mean_survival": float(np.mean(run_mean_survivals)),
+                    "survival_std_across_training_seeds": (
+                        float(np.std(run_mean_survivals, ddof=1))
+                        if len(run_mean_survivals) > 1
+                        else None
+                    ),
+                    "ci_low": ci_low,
+                    "ci_high": ci_high,
+                    "full_episodes": sum(
+                        float(ep["survival"]) == 1.0 for ep in episodes
+                    ),
+                    "steps_at_risk": sum(int(ep["risk_steps"]) for ep in episodes),
+                    "actions_per_episode": total_actions / len(episodes),
+                    "ms_per_decision": (
+                        sum(
+                            float(ep["mean_decision_ms"]) * int(ep["steps_survived"])
+                            for ep in episodes
+                        )
+                        / total_steps
+                        if total_steps
+                        else 0.0
+                    ),
+                }
+            )
 
     return rows
 
@@ -115,11 +154,33 @@ def to_markdown(rows: list[dict[str, str | float | int]]) -> str:
     if any(list(row) != headers for row in rows):
         raise ValueError("all rows must have the same keys in the same order")
 
-    def cell(value: object) -> str:
-        return str(value).replace("|", r"\|").replace("\n", "<br>")
+    def cell(header: str, value: object) -> str:
+        if value is None:
+            text = "n/a"
+        elif header in {
+            "mean_survival",
+            "ci_low",
+            "ci_high",
+            "survival_std_across_training_seeds",
+        }:
+            if not isinstance(value, (int, float)):
+                raise TypeError(f"{header} must be numeric")
+            text = f"{value:.1%}"
+        elif header in {"full_episodes", "steps_at_risk"}:
+            if not isinstance(value, (int, float)):
+                raise TypeError(f"{header} must be numeric")
+            text = f"{value:,.0f}"
+        elif header in {"actions_per_episode", "ms_per_decision"}:
+            if not isinstance(value, (int, float)):
+                raise TypeError(f"{header} must be numeric")
+            text = f"{value:.2f}"
+        else:
+            text = str(value)
 
-    data = [[cell(row[header]) for header in headers] for row in rows]
-    header_cells = [cell(header) for header in headers]
+        return text.replace("|", r"\|").replace("\n", "<br>")
+
+    data = [[cell(header, row[header]) for header in headers] for row in rows]
+    header_cells = [cell(header, header) for header in headers]
 
     widths = [
         max(len(header_cells[i]), *(len(row[i]) for row in data))
