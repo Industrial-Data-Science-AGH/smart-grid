@@ -25,7 +25,7 @@
 #   - There is deliberately no plain `rl` extra. Stable-Baselines3 depends on
 #     torch, and without a torch extra uv would fetch PyPI's default CUDA build.\
 #   - uv pip list | grep -iE torch
-#   - commit uv.lock, .python-version, pyproject.toml 
+#   - commit uv.lock, .python-version, pyproject.toml
 
 [project]
 name = "smart-grid"
@@ -172,7 +172,7 @@ extend-exclude = ["third_party", "sandboxes"]
 [tool.ruff.lint]
 # Using select to pin the rules - future updates might change them
 select = [
-  "E4",  # import style 
+  "E4",  # import style
   "E7",  # oneline multi statements, confusing comparisons
   "E9",  # syntaxt or indent errors
   "F",   # unused imports, variables and undefined names
@@ -184,5 +184,10 @@ select = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=9.2.0", "ruff>=0.17.0"]
+dev = [
+  "pytest>=9.2.0",
+  "ruff>=0.17.0",
+  "nbstripout>=0.9.2",
+  "pre-commit>=4.7.0"
+  ]
 # Is is necessary to pin the ruff version?
