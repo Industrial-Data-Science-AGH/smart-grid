@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -70,41 +71,74 @@ def test_bootstrap_ci_returns_ordered_interval():
     assert 0.0 <= low <= high <= 1.0
 
 
-def test_table_row_output(monkeypatch):
+def make_run(
+    training_seed: int,
+    survival: float,
+    steps: int,
+    actions: int,
+    risk_steps: int,
+    decision_ms: float,
+) -> dict[str, Any]:
+    return {
+        "agent": "agent-a",
+        "training_seed": training_seed,
+        "summary": {"mean_survival": survival},
+        "episodes": [
+            {
+                "survival": survival,
+                "steps_survived": steps,
+                "actions_taken": actions,
+                "risk_steps": risk_steps,
+                "mean_decision_ms": decision_ms,
+            }
+        ],
+    }
+
+
+def test_table_aggregates_training_runs_for_same_agent(monkeypatch):
     calls = []
 
     def fake_bootstrap_ci(values):
         calls.append(values)
-        return 0.15, 0.45
+        return 0.15, 0.85
 
     monkeypatch.setattr(compare, "bootstrap_ci", fake_bootstrap_ci)
-    results = [
-        {
-            "agent": "agent-a",
-            "summary": {
-                "mean_survival": 0.3,
-                "full_episodes": 1,
-                "total_risk_steps": 12,
-                "actions_per_episode": 2.5,
-                "mean_decision_ms": 4.2,
-            },
-            "episodes": [{"survival": 0.2}, {"survival": 0.4}],
-        }
-    ]
 
-    assert compare.table(results) == [
-        {
-            "agent": "agent-a",
-            "mean_survival": 0.3,
-            "ci_low": 0.15,
-            "ci_high": 0.45,
-            "full_episodes": 1,
-            "steps_at_risk": 12,
-            "actions_per_episode": 2.5,
-            "ms_per_decision": 4.2,
-        }
-    ]
-    assert calls == [[0.2, 0.4]]
+    rows = compare.table(
+        [
+            make_run(1, 0.2, 100, 2, 3, 10.0),
+            make_run(2, 0.8, 200, 4, 5, 20.0),
+        ]
+    )
+
+    assert len(rows) == 1
+    row = rows[0]
+
+    assert row["agent"] == "agent-a"
+    assert row["runs"] == 2
+    assert row["mean_survival"] == pytest.approx(0.5)
+    assert row["survival_std_across_training_seeds"] == pytest.approx(0.424264)
+    assert row["ci_low"] == 0.15
+    assert row["ci_high"] == 0.85
+    assert row["full_episodes"] == 0
+    assert row["steps_at_risk"] == 8
+    assert row["actions_per_episode"] == pytest.approx(3.0)
+    assert row["ms_per_decision"] == pytest.approx(50 / 3)
+    assert calls == [[0.2, 0.8]]
+
+
+def test_table_has_no_seed_spread_for_one_run(monkeypatch):
+    monkeypatch.setattr(compare, "bootstrap_ci", lambda values: (0.2, 0.2))
+
+    rows = compare.table(
+        [
+            make_run(1, 0.2, 100, 2, 3, 10.0),
+        ]
+    )
+
+    assert len(rows) == 1
+    assert rows[0]["runs"] == 1
+    assert rows[0]["survival_std_across_training_seeds"] is None
 
 
 def test_to_markdown_formatting():
