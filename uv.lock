@@ -3,9 +3,11 @@ revision = 5
 requires-python = "==3.12.*"
 resolution-markers = [
     "platform_machine == 'x86_64' and sys_platform == 'linux'",
+    "platform_machine == 'arm64' and sys_platform == 'darwin'",
 ]
 supported-markers = [
     "platform_machine == 'x86_64' and sys_platform == 'linux'",
+    "platform_machine == 'arm64' and sys_platform == 'darwin'",
 ]
 conflicts = [[
     { package = "smart-grid", extra = "cpu" },
@@ -57,6 +59,8 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/6c/4c/bdccd81e9ee225b69c60e7766c9a5b05364f118f4d383713b89a682d772d/aiohttp-3.14.5.tar.gz", hash = "sha256:5558a7f5a05af9ecf744af91e5baefc436f93c9333e656c27ec253f9a6bbe178", size = 8078052, upload-time = "2026-10-11T01:05:12.408Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/d5/94/6ba86efddcb616c811b40e6a0dfdd862738f647e4e3860a961075d5e9ed8/aiohttp-3.14.5-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:df37b620684e19b5e25724412518ccafc3b1a49cdac706fdbd2f983fad943450", size = 817499, upload-time = "2026-10-11T01:00:18.901Z" },
+    { url = "https://files.pythonhosted.org/packages/64/91/11b89f45ca486252dd67dd5f3231fec04bf5518da39a95cb3997619f17fb/aiohttp-3.14.5-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:d079c0a0135c36e7beb6f1c88087c8f108dc5891cdd0b5eafa778421bda70ed2", size = 548067, upload-time = "2026-10-11T01:00:22.659Z" },
     { url = "https://files.pythonhosted.org/packages/da/e4/aa172eb534b7f02f1f8ff1c3213347eaf3cf218db91a727c6863c22f1035/aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:20f085697d7e911f1f73c43ed03fafbed1e7121797e2eb5428efa80398060584", size = 1919630, upload-time = "2026-10-11T01:00:32.548Z" },
     { url = "https://files.pythonhosted.org/packages/03/ad/6ddfe0aacd931c17b53533336d97e9d11a98b96d6ae815a9da0b19f82ccf/aiohttp-3.14.5-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:3be7dd397d64ca3e1869626fa9318aaebb54b7bf93bc72d7a205448d83e4f748", size = 1899501, upload-time = "2026-10-11T01:00:46.629Z" },
     { url = "https://files.pythonhosted.org/packages/68/30/173960c42b05a6c59f7558e4b12a4b0d9ba376cf6aa9bde7f9e08a30ca8d/aiohttp-3.14.5-py3-none-any.whl", hash = "sha256:efc21a454892828368b11c2c780de0ff8bc991f73f6b99c6b66e56205470929b", size = 279517, upload-time = "2026-10-11T01:05:08.523Z" },
@@ -121,6 +125,15 @@ wheels = [
 ]
 
 [[package]]
+name = "appnope"
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/11/f7/a82489c2b6ebe32d3e2831895ae19c77861f0eadf3bb16034484d965dbb2/appnope-1.0.0.tar.gz", hash = "sha256:685db59cb6043c3c2e528adc0b3bce3a5f8d09bcf7492c6ea650d1b7421f3c49", size = 5454, upload-time = "2026-08-20T21:36:13.748Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/46/c7/6b687cb0f83d2a51017d47953f2ee430ffad6fec2a8ebc964e0718a33eb1/appnope-1.0.0-py3-none-any.whl", hash = "sha256:6fe0c04218aab65c54c4ff81638cdbf848d89f5653b74d68638a137f200dd16e", size = 4158, upload-time = "2026-08-20T21:36:12.444Z" },
+]
+
+[[package]]
 name = "argon2-cffi"
 version = "25.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -141,8 +154,10 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/76/3b/f7bd1daac24c7017b6d09d05c56bb3f71aaae76b2ac4234ed2c00e0dd2d2/argon2_cffi_bindings-26.2.0.tar.gz", hash = "sha256:f21ab89bb9850f32b9ca038d9961424bb0d3669d579cbbbfed068cffa6fc0643", size = 1792536, upload-time = "2026-11-13T07:16:40.386Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/b4/21/d0e756a1b47b2674aec2919aa81096bb4143c9e3b912b9fe9e11d66bebc5/argon2_cffi_bindings-26.2.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:5ec171ae5e52691b5f111d815cb656a8142bedc1408c3db904d1a11df44604ca", size = 24273, upload-time = "2026-11-13T07:15:53.707Z" },
     { url = "https://files.pythonhosted.org/packages/7a/82/a9226c27133c26c7892ebc7b174304f81774a78c5b1e97a96e3c15b2cba8/argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2d475baecbcb506e40ab1cb05a84c9cc913a8950061a4045fd0ec0eb54aa7fa2", size = 26650, upload-time = "2026-11-13T07:15:56.269Z" },
     { url = "https://files.pythonhosted.org/packages/7c/6a/6f7bfd95b496e2511906f1ee05bc87914187f9ab67b71ebc5bfba38ee223/argon2_cffi_bindings-26.2.0-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:df0374dd11e703522e9606318640d0cd37824264ae32c888d7f0cb4ce7aa00f1", size = 26838, upload-time = "2026-11-13T07:16:00.922Z" },
+    { url = "https://files.pythonhosted.org/packages/f7/a5/75bbb0548ae95bffa4e192b587a767e8ed95715bcbb6e0131c2bdb3e07cd/argon2_cffi_bindings-26.2.0-cp315-abi3.abi3t-macosx_11_0_arm64.whl", hash = "sha256:128796ea187b2ea2d240ab4c3a9d3d07f638c72bdb3341d4085bba1e95d85907", size = 24292, upload-time = "2026-11-13T07:16:19.269Z" },
     { url = "https://files.pythonhosted.org/packages/0f/40/63a5f02cc09655207d004d33a9cda248b5f5fbc7b2ccccd81142817a06a4/argon2_cffi_bindings-26.2.0-cp315-abi3.abi3t-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:d1cf917a9917dafc5665d21745b9697d73a0678a82025f4d146976b3b4a0660f", size = 26665, upload-time = "2026-11-13T07:16:21.707Z" },
     { url = "https://files.pythonhosted.org/packages/29/83/849951df8a62f0094c61bde749289925c6985b27358b9ed487b526db9cd5/argon2_cffi_bindings-26.2.0-cp315-abi3.abi3t-musllinux_1_2_x86_64.whl", hash = "sha256:0605c024d02be0896112f4dc90a896df69464c634ec578ef6b0fe6caf9777e69", size = 26881, upload-time = "2026-11-13T07:16:26.283Z" },
 ]
@@ -241,6 +256,7 @@ version = "6.2.11"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/ea/c5/cb9adef009fd3465d88cde9d42cd6c380f907c276a648693936273f6e386/cachebox-6.2.11.tar.gz", hash = "sha256:1117259f379e173d5cb21817630427d78190e8a5f2363bfe11859ab7a30c6eb6", size = 287918, upload-time = "2026-11-19T08:38:53.624Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/25/83/a6a231ccb67ed8541c643a5c7b4c9969afc6cc40d9e1d6baef3fa91213c6/cachebox-6.2.11-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:6c4eaeaacfd7666adeba24f2821c37c07a574a6fdb6e5360ef30db5b20eb8472", size = 458022, upload-time = "2026-11-19T08:36:21.586Z" },
     { url = "https://files.pythonhosted.org/packages/8e/96/a2b4e56feaab90b991d6bc82e7ec618422f932d20e8a222404225fcdbed2/cachebox-6.2.11-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:337261e92557e548df024dcbb08da748deab62564236b962cf523cca28c1866c", size = 514934, upload-time = "2026-11-19T08:36:28.2Z" },
     { url = "https://files.pythonhosted.org/packages/ea/08/89171edea30baee4ab5b95079851abd423179137f3cbba2b6553d6256fa7/cachebox-6.2.11-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:822a319b2ad337e4487cb178105bcf1d200a9e5674a2d63a40654de3e063a711", size = 729206, upload-time = "2026-11-19T08:36:37.607Z" },
 ]
@@ -272,6 +288,7 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz", hash = "sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be", size = 530807, upload-time = "2026-08-03T21:21:18.939Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/54/7d/16e5a096677b5e313ca80cd5e5170efa3ea44624a82bb111925522da64b1/cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:f81b3b8f3d4e343550fa4baa0e479bba9f2d29ce9c2e9b51d1ce1718d7442fcf", size = 184719, upload-time = "2026-08-03T21:19:46.129Z" },
     { url = "https://files.pythonhosted.org/packages/b1/db/dceb9dd5b231e1da801793f8acc9f3c52a7e1afe40bb1aae37e02b0faad5/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf", size = 221822, upload-time = "2026-08-03T21:19:52.054Z" },
     { url = "https://files.pythonhosted.org/packages/cb/52/3fa190537004dd7f0ab860a6dc7c0175b8667f68d1e618a46f5498d30250/cffi-2.1.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:210019b6c7cf07f081b4c54635c8cf744377001350e29cc0f81c4377b4797735", size = 223597, upload-time = "2026-08-03T21:19:54.515Z" },
 ]
@@ -291,8 +308,10 @@ version = "3.5.3"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz", hash = "sha256:a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff", size = 189359, upload-time = "2026-11-23T02:46:51.755Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/c6/3b/df144a2ee54de30605fb046b80c5948dca47499383e5efecfbca3c46c2f7/charset_normalizer-3.5.3-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:92bf85ecec3ad6374ae50d870bd1deb34de12bc1158b5fd09036d4c435c6f58c", size = 388675, upload-time = "2026-11-23T02:43:56.285Z" },
     { url = "https://files.pythonhosted.org/packages/67/92/6db11254f4009dd980e17473a0ee4a4b54945df4d8346af4bef8999ab85a/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6", size = 257134, upload-time = "2026-11-23T02:43:57.512Z" },
     { url = "https://files.pythonhosted.org/packages/fe/a1/172b880e2666371817666fff6b9e43cf0e50e8be91e38158fab8c83c29ba/charset_normalizer-3.5.3-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:366f5efe95a6149ecbcebf779c2594a6a4ff6fc116402826c72ed0eccd6aabe9", size = 259298, upload-time = "2026-11-23T02:44:11.73Z" },
+    { url = "https://files.pythonhosted.org/packages/64/57/146cbf75a34eb50a27ca6daf4841a4a13a0726fa05db6f7fe97c8f14f383/charset_normalizer-3.5.3-cp37-abi3-macosx_10_9_universal2.whl", hash = "sha256:84356c7b7ddf090e3e4692cb99fc820e6189b5f6662ca7e8589f41095cc8efca", size = 376114, upload-time = "2026-11-23T02:46:09.155Z" },
     { url = "https://files.pythonhosted.org/packages/5f/02/b01868added37f27a6b0fd29e7fa19d0ae52b3fdbfc6fde6b9c98ef377ec/charset_normalizer-3.5.3-cp37-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:26c6ad87bb79628954b52f8f7b9e18ab5cd9667546712ded9689fb7677e630d6", size = 234407, upload-time = "2026-11-23T02:46:10.528Z" },
     { url = "https://files.pythonhosted.org/packages/3a/fe/aa2706988f2e4e46e79a488383dfd2f4d166728e046d8ae29cf8466d38e2/charset_normalizer-3.5.3-cp37-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:3e8da696ef1935a019c10ec16555a062183ddf6d5901e296edeca4b2a8f84e1d", size = 236268, upload-time = "2026-11-23T02:46:24.607Z" },
     { url = "https://files.pythonhosted.org/packages/d2/0d/07ab8eb9b7015274353eac2add4067bde1ab1b51912bbae505392905eedd/charset_normalizer-3.5.3-py3-none-any.whl", hash = "sha256:96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132", size = 68878, upload-time = "2026-11-23T02:46:50.665Z" },
@@ -343,6 +362,7 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/83/5a/a55177dd22553a277388e8a1b3220e92de91bacb28356cdc73caa240121d/contourpy-1.4.0.tar.gz", hash = "sha256:20156f5a1ac4f8ce02656e39a61e82164a3d359796dc8026f75b062783d500e1", size = 13323726, upload-time = "2026-09-11T19:05:05.808Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/dd/f5/c5bf67522d49a2222f3154fe46879451d26f0e35ece41770758a64ea78cb/contourpy-1.4.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:c76f3a5318164db7d9401132fc1b5364b784c613c93fa506e3b5e6d1bf353ec8", size = 284921, upload-time = "2026-09-11T19:02:48.049Z" },
     { url = "https://files.pythonhosted.org/packages/78/f9/b6831508960d559581c448532ba4df312217072975486dbf2b24fcc5b76f/contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:875f42444c9cf48d56f724f2637e60d0f73b3b12c9041e1484580a233edf9591", size = 383243, upload-time = "2026-09-11T19:02:58.638Z" },
     { url = "https://files.pythonhosted.org/packages/d8/79/d68b1ce8539e4071518fed9523f558398f34dcd078b8927b109c72dad2ef/contourpy-1.4.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:3863ef2e2b13fe93f8c0ebb08ee400cb07153b8b0e91c5acb26e4537f283634f", size = 1427243, upload-time = "2026-09-11T19:03:03.866Z" },
 ]
@@ -356,14 +376,17 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9d/af/182eb91b0df3fe75c4d9f26fe70684569566745f6ba7e5c9c73a862c5252/cryptography-50.0.2.tar.gz", hash = "sha256:7b46165bb56eb4704e2eaaf86f3c940d19154535d9b0ca7d6d590b04060e00d5", size = 880623, upload-time = "2026-09-30T15:30:04.884Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/e5/56/d194340cc4a57535e82e1bee9e89667ac4b7c13b5d3f59686deae3094dd5/cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:fa8f5efb344d6908a1ce62f4a24e2e5780f825d6f53f5f50ec5ffacac72936cb", size = 3914904, upload-time = "2026-09-30T14:43:44.339Z" },
     { url = "https://files.pythonhosted.org/packages/21/69/64cef1f702bf6657e0cc186ed1a2891d50d29fb41586b254e1c07adea261/cryptography-50.0.2-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:630ebfea3bf689d075f82316324ff7433dc447fe6bc1bfc76524b74b4a9567d2", size = 4719841, upload-time = "2026-09-30T14:43:49.01Z" },
     { url = "https://files.pythonhosted.org/packages/1a/f1/b474e930c4d910328780e3940da76f5aa5cbc48ce1fc14e44d239d9ea9db/cryptography-50.0.2-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:4061c0079120205fb760c58acab6443e217307dcf05e3702cf970e0689972856", size = 4753050, upload-time = "2026-09-30T14:43:55.272Z" },
     { url = "https://files.pythonhosted.org/packages/d3/69/2c833a049475e0a3444e94c7d0aca0aa51d166374a449b09e92ac98138de/cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079", size = 4752576, upload-time = "2026-09-30T14:44:04.545Z" },
     { url = "https://files.pythonhosted.org/packages/68/e3/f2298d3bb55e0c4a91841ec4d01b3f020ba8c5fbf15ccdcc6dcf03f97025/cryptography-50.0.2-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:85d0d9a31b9098e98534226d5686b47264b95e62ce459dc2e62fdfc809f9fe93", size = 5030152, upload-time = "2026-09-30T14:44:09.443Z" },
+    { url = "https://files.pythonhosted.org/packages/2d/49/93f6a6e7a87c9aa68d44d3e1cdb5fe8f60c90d5d2f46acae9a56892816b8/cryptography-50.0.2-cp315-abi3.abi3t-macosx_11_0_arm64.whl", hash = "sha256:edc3342adf8f697fc5f59c887a304356f147b397809440ed64e2fa6af2f50f37", size = 4133708, upload-time = "2026-09-30T14:44:41.807Z" },
     { url = "https://files.pythonhosted.org/packages/aa/a4/2c8d734e43d97f0842ee9f1b7b4bfb3d0cf5e19edebf43c2afe6675c2320/cryptography-50.0.2-cp315-abi3.abi3t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:f2f9bd7f90c64fe89253f0a2c05e3c4856072660429ce8831b4235bf29403a67", size = 4966465, upload-time = "2026-09-30T14:44:45.769Z" },
     { url = "https://files.pythonhosted.org/packages/02/a8/8df951850d6b31d2a00218f19e2b3f999523437ed7a819df7fa427942fca/cryptography-50.0.2-cp315-abi3.abi3t-manylinux_2_28_x86_64.whl", hash = "sha256:58a0c478eeca76fe5e07993c5a0703def34a6dc6a0cda4f5564639b33112ffe7", size = 5001199, upload-time = "2026-09-30T14:44:53.379Z" },
     { url = "https://files.pythonhosted.org/packages/24/95/83378121ef3eaaaf71d4b781577ff794acb39b9e1b87a3f156898c8497ed/cryptography-50.0.2-cp315-abi3.abi3t-manylinux_2_34_x86_64.whl", hash = "sha256:e105ab60406787da31fccc883fc0f733af1efd78f0136a4599692c4083a73d0c", size = 5000859, upload-time = "2026-09-30T14:45:05.009Z" },
     { url = "https://files.pythonhosted.org/packages/d4/be/688367b74de86984bd58d8efacfc7c9e68b89a6a22ced0fb4f38db50254a/cryptography-50.0.2-cp315-abi3.abi3t-musllinux_1_2_x86_64.whl", hash = "sha256:c71be1cbfa5cd9a41ee452acf1eccd82b2c05950358b106ec8ceb83411d1a020", size = 5286120, upload-time = "2026-09-30T15:29:18.309Z" },
+    { url = "https://files.pythonhosted.org/packages/23/ad/ac987755d00e1e64273760228d2635ae38dae2be83e3c6e0d3289d91dec3/cryptography-50.0.2-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:0ec5f09541743261e66e291b4a0cbf0fb2997aeaab6d9e9c740b9dba1b58d1c2", size = 3943588, upload-time = "2026-09-30T15:29:22.265Z" },
     { url = "https://files.pythonhosted.org/packages/bf/f1/1c1f6874e8550cfddd4b688ceb38cefb6ed15ceed224d56f133f3d88c214/cryptography-50.0.2-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:ee247f5c245c9a2fe7c8e2214e295918838e44e00a45a6718451e4004219e767", size = 4749145, upload-time = "2026-09-30T15:29:26.807Z" },
     { url = "https://files.pythonhosted.org/packages/4f/87/ef344a9e616871f2519c22d6afcda79ddd5d35e9592d95eb6e677608d055/cryptography-50.0.2-cp39-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:f21e8a22c8605750c7af886bab299a363721264061b4ac0a30efb73cfd58efc5", size = 4781387, upload-time = "2026-09-30T15:29:32.605Z" },
     { url = "https://files.pythonhosted.org/packages/40/cf/6b5c8e2fd9202d98988ab7cb5cc5c991704c4ad55f492ff408e4969f83f1/cryptography-50.0.2-cp39-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:1981f1db4630889b9ef7803fadef12b056f428cb6b85c27ba57b774793b6093c", size = 4780973, upload-time = "2026-09-30T15:29:41.251Z" },
@@ -418,6 +441,7 @@ version = "1.8.22"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/44/9d/3cb6693342acf96802dba89934a5b8da43c201d764ebd1f2c0514a3d42bd/debugpy-1.8.22.tar.gz", hash = "sha256:e489c7268e1c7b41e13b438d9c533d2a7af73fb59bf8cd30fead8286c1c39c4e", size = 1710877, upload-time = "2026-09-15T21:44:02.578Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/73/21/5c7f5c66eaeee57c9dadb0bbff22efddc8d99cdbd3d036c806175f1828cc/debugpy-1.8.22-cp312-cp312-macosx_15_0_universal2.whl", hash = "sha256:4ad076f4f66cb8acb79e4384d48b1ea60a0b1957aa0b1112d4887ea3a4df60e0", size = 2499375, upload-time = "2026-09-15T21:44:18.478Z" },
     { url = "https://files.pythonhosted.org/packages/7e/ec/7389798843643ea5bc6a08480ba1b855377c70e2ed90189c0a03594e401e/debugpy-1.8.22-cp312-cp312-manylinux_2_34_x86_64.whl", hash = "sha256:8a697acec45dbc70d17fb5d9f4f61989fc294d273c69de487fd10cb35fdd75eb", size = 4000941, upload-time = "2026-09-15T21:44:20.245Z" },
     { url = "https://files.pythonhosted.org/packages/56/3d/c7dc9f35bc9e22cdb53679f844bee40fd5cff871862f60595869a433400d/debugpy-1.8.22-py2.py3-none-any.whl", hash = "sha256:a9e9d3550e15ca479c59333e90845029190531f0cacfedab3b815a57bd913947", size = 5374857, upload-time = "2026-09-15T21:44:54.454Z" },
 ]
@@ -565,6 +589,7 @@ version = "4.69.1"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/06/7a/83dd380d74b56a57c3eafce90265035d8727469d05ca4d2942d14367a6c7/fonttools-4.69.1.tar.gz", hash = "sha256:d09a2ea8ed4c71ac52e789ba9313da3e26cee3f812400d7e8a8b3a38d0f98dfe", size = 3958958, upload-time = "2026-11-25T17:04:21.285Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/34/4c/9cb1be468c036994a719e5c42cb31c0fdc452c99051a3c4e3ce9a23948f8/fonttools-4.69.1-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:42d8b7c35023553e4adeaab89266fbcf47871675bea53111c93c030e733c3160", size = 3755790, upload-time = "2026-11-25T17:02:31.286Z" },
     { url = "https://files.pythonhosted.org/packages/ba/5e/f81d7eb69048a5216b28b32f24c85f4ec6d3502cef7e2ebcb968b6a8e1fb/fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:b5d90b9fac1989a85661c3e4b2a9d482f98b62b7fdc817178f117a26e7329118", size = 6740113, upload-time = "2026-11-25T17:02:37.708Z" },
     { url = "https://files.pythonhosted.org/packages/9e/60/5ab23ba66101d4afd5861b75d894183eeb309902a141190c6a22c3db85e1/fonttools-4.69.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:41130f24b457d09faaa038cb770956146ebef8040b05c17914c97ba0e864be0c", size = 6921767, upload-time = "2026-11-25T17:02:41.273Z" },
     { url = "https://files.pythonhosted.org/packages/43/ef/3575cacafe63d7d78b639e815bb3637cd0a66c6365efc5aed636a92cdb12/fonttools-4.69.1-py3-none-any.whl", hash = "sha256:20e9dfac71694d9eeae48bb53c877bdf43b914794d69a769940728a1929cc835", size = 1301769, upload-time = "2026-11-25T17:04:19.256Z" },
@@ -585,6 +610,8 @@ version = "1.8.0"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/2d/f5/c831fac6cc817d26fd54c7eaccd04ef7e0288806943f7cc5bbf69f3ac1f0/frozenlist-1.8.0.tar.gz", hash = "sha256:3ede829ed8d842f6cd48fc7081d7a41001a56f1f38603f9d49bf3020d59a31ad", size = 45875, upload-time = "2025-10-06T05:38:17.865Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/69/29/948b9aa87e75820a38650af445d2ef2b6b8a6fab1a23b6bb9e4ef0be2d59/frozenlist-1.8.0-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:78f7b9e5d6f2fdb88cdde9440dc147259b62b9d3b019924def9f6478be254ac1", size = 87782, upload-time = "2025-10-06T05:36:06.649Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/94/5c8a2b50a496b11dd519f4a24cb5496cf125681dd99e94c604ccdea9419a/frozenlist-1.8.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:f833670942247a14eafbb675458b4e61c82e002a148f49e68257b79296e865c4", size = 50448, upload-time = "2025-10-06T05:36:08.78Z" },
     { url = "https://files.pythonhosted.org/packages/6a/bd/d91c5e39f490a49df14320f4e8c80161cfcce09f1e2cde1edd16a551abb3/frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:494a5952b1c597ba44e0e78113a7266e656b9794eec897b19ead706bd7074383", size = 242411, upload-time = "2025-10-06T05:36:09.801Z" },
     { url = "https://files.pythonhosted.org/packages/8f/96/007e5944694d66123183845a106547a15944fbbb7154788cbf7272789536/frozenlist-1.8.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:776f352e8329135506a1d6bf16ac3f87bc25b28e765949282dcc627af36123aa", size = 239096, upload-time = "2025-10-06T05:36:22.129Z" },
     { url = "https://files.pythonhosted.org/packages/9a/9a/e35b4a917281c0b8419d4207f4334c8e8c5dbf4f3f5f9ada73958d937dcc/frozenlist-1.8.0-py3-none-any.whl", hash = "sha256:0c18a16eab41e82c295618a77502e17b195883241c563b00f0aa5106fc4eaa0d", size = 13409, upload-time = "2025-10-06T05:38:16.721Z" },
@@ -709,6 +736,7 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/90/c7/37a4a43210ef2ecbf570a84e66c61c8a197db3c4057dc23b20263875f9af/grpcio-1.85.4.tar.gz", hash = "sha256:45c4efd77dbfbb92cfebe493518c7e2a97ef3f4da2673508f81214b7493d7cca", size = 14119566, upload-time = "2026-11-24T10:08:14.94Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/fe/cb/0e6cc6b5572c8342f252da091ac76d72089f3d43023de9cb4ac8a1279d25/grpcio-1.85.4-cp312-cp312-macosx_11_0_universal2.whl", hash = "sha256:fdef87319acc8cf73b31c0c010139a4c2b68452772cde86e63634a1100eafe20", size = 12632721, upload-time = "2026-11-24T10:06:43.363Z" },
     { url = "https://files.pythonhosted.org/packages/f3/f6/6d56771755200c893a99992970f4a8710158918b2ed78be70b7391024ba0/grpcio-1.85.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:f279c333de857630e12ce2751672cb0825d1df2f6f2ec209d0d40f86a26e4ac3", size = 7361294, upload-time = "2026-11-24T10:06:50.354Z" },
     { url = "https://files.pythonhosted.org/packages/3f/bd/d17feb1a4c49a899df3cd69e826ff5b9833ad4bffff5c7c60ecc289176ed/grpcio-1.85.4-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:7a871bc77acf14d75e7926f1d2ae445e02bb9ff71d61c5d0901c0adcacd2ca87", size = 8318503, upload-time = "2026-11-24T10:06:58.054Z" },
 ]
@@ -828,6 +856,7 @@ name = "ipykernel"
 version = "7.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
+    { name = "appnope", marker = "sys_platform != 'linux' or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
     { name = "comm" },
     { name = "debugpy" },
     { name = "ipython" },
@@ -1277,8 +1306,11 @@ version = "1.5.1"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/ba/07/bd78e6a8fae171ea041ef5bba3ed21a003522fa088834b069b1909981f30/kiwisolver-1.5.1.tar.gz", hash = "sha256:f1303ef2eec81262a4b708c3e858afe58d7c75ad91c1c05266eda7673369859a", size = 104395, upload-time = "2026-08-28T10:28:27.153Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/6b/9b/65b302742389c6f96f2956bef5decf26011309feb2fc5d79613af18adea4/kiwisolver-1.5.1-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:63fb7294b768f444eb4b068965f2662f28c2fd4161e23bd60fcf3ff27b74c046", size = 123876, upload-time = "2026-08-28T10:25:27.44Z" },
+    { url = "https://files.pythonhosted.org/packages/84/e5/bdb34e21523e01dceda064d63713f3bdec91388af24fba1eca7ea5e85864/kiwisolver-1.5.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:1798e83840c3f627246104c4d8a9639c60fa068adf9ce92b61791781fa8a68c1", size = 64660, upload-time = "2026-08-28T10:25:30.071Z" },
     { url = "https://files.pythonhosted.org/packages/fc/f4/dadfec469313c7f428efa7e84b4aba9732f813c13ea7131a24b7b008ef57/kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:34633ecf50d16187ab8e5528b7a2530f2feb4e23f300db4672538b51cfc5cd38", size = 1477929, upload-time = "2026-08-28T10:25:31.495Z" },
     { url = "https://files.pythonhosted.org/packages/ba/d3/024208ec1079d273f1047468d1bdffbf38bb75b7b268090fd3a0301b9d9a/kiwisolver-1.5.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:b03af77d77e50edba2030fd5f7c352ff209314b09030a3cba7c14edf9a09a444", size = 2295200, upload-time = "2026-08-28T10:25:46.984Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/c4/1407df7512a5b36cc79840e01710dc575733c461b13ab866cae77eaf87f3/kiwisolver-1.5.1-graalpy312-graalpy250_312_native-macosx_11_0_arm64.whl", hash = "sha256:482676e5bd48d70ac99d9fc78863469845421e01184fa83f1f9366dc49f7e974", size = 134002, upload-time = "2026-08-28T10:28:08.881Z" },
     { url = "https://files.pythonhosted.org/packages/16/45/c37a21ad5c0ab581a93c55ad544721aaa1f0ae94edb29c6a678a23d013e6/kiwisolver-1.5.1-graalpy312-graalpy250_312_native-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:072bdb15a3c19a5b5dbc8f8fb1f4e1884bf4f3507eeb4cc6334401274d37a5c0", size = 194292, upload-time = "2026-08-28T10:28:11.06Z" },
 ]
 
@@ -1309,6 +1341,7 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/b6/0b/1fd2401c0aa96379a31254a9b36cf07ea8eec5e39d5ee9ffc6fc7b2c5e08/lightsim2grid-1.3.1.tar.gz", hash = "sha256:3784fa2c47af5978b24530a19376eafdf65d7372c680540f052952c00639a672", size = 4234726, upload-time = "2026-11-13T10:06:35.05Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/68/89/6616776ee9d24b487435a9e30a63c4b44c9809494a895126b9d64664a822/lightsim2grid-1.3.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:b36a82bc7063811906a28c7215b41deace6dcc002cf9b57c0357f556d13ede86", size = 7751451, upload-time = "2026-11-13T10:05:53.064Z" },
     { url = "https://files.pythonhosted.org/packages/0a/87/0a6e014111a0de8474ad6f8f4e791ddd1f2a39d4743e90da4a1608f90577/lightsim2grid-1.3.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:25cde9e2593f20da41eec534211631a2e2ab24413d5cb143b15e0069d3e161a6", size = 8966963, upload-time = "2026-11-13T10:05:57.641Z" },
 ]
 
@@ -1351,6 +1384,7 @@ version = "3.0.4"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz", hash = "sha256:2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6", size = 153777, upload-time = "2026-10-02T23:07:22.29Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/a2/f0/d6613774d86fbf6d145751d43c59875e47a6f9f17daee0aef173bd36d90e/markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:0930db9bdc62d22944e10b066448bb65dc9abe9112880c7cab8da54db4284d5f", size = 12050, upload-time = "2026-10-02T23:04:52.931Z" },
     { url = "https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581", size = 22985, upload-time = "2026-10-02T23:04:57.521Z" },
     { url = "https://files.pythonhosted.org/packages/0c/fe/fb1e79be0fea60aa32602ebefc9c35a82bb42b4df157285ab7dfec12341a/markupsafe-3.0.4-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:c9a7f43c0b202b334cc9184af09bb8f21d3a209e038efaf106936fb69e6b026e", size = 23048, upload-time = "2026-10-02T23:05:04.479Z" },
 ]
@@ -1372,6 +1406,7 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e7/c8/9aa712a0afb882649424dd8de8ad9aa6235e796e84c6052e8f6dc1598d0d/matplotlib-3.11.2.tar.gz", hash = "sha256:cec596316640f2b394b8f0daa0ea61a8eae82d017b620b9f202befb972a59ea4", size = 32660610, upload-time = "2026-09-11T19:05:31.214Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/a6/c4/7f5f3601ee69baf072c0c7d3ce60c03e0618621c5a56c34a62a460e29d11/matplotlib-3.11.2-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:ef31985c4dedb5f1424e1aec6849a47dd37689cb7fa3c20b1b82187f26806261", size = 9305583, upload-time = "2026-09-11T19:03:22.39Z" },
     { url = "https://files.pythonhosted.org/packages/b8/90/2b3fd67ee273163faeda6d514be70b5596eaa0fd77b60ffc294ad0b34f5f/matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:df4f7784aca81a94f254c0a2767d592ee25f407e488f5fa7203e51093fb6ca27", size = 9860353, upload-time = "2026-09-11T19:03:25.049Z" },
     { url = "https://files.pythonhosted.org/packages/84/39/02e21b74f7439bd643d717ea846006d46e309e6d29b632b57751265311d6/matplotlib-3.11.2-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:3aa4b8516fd26659e4363abbf317c703d9116496c5db2e9d0609a2866dd39dd2", size = 10810580, upload-time = "2026-09-11T19:03:31.402Z" },
 ]
@@ -1515,6 +1550,8 @@ version = "7.2.1"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/7b/6b/29ef8e752f5854dcc267ded0652c475bec99b86f255957a0d4fcad657b18/multidict-7.2.1.tar.gz", hash = "sha256:e8af3e6f1bdbc31fd762b094133b478b89988eaebc63cbe82b1d9e3bbd15cede", size = 369994, upload-time = "2026-10-24T20:41:35.457Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/27/21/53c299f1ea289f5fd438e70d4f1f053f59b4485f5a410bcc85eecb553394/multidict-7.2.1-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:cb43bb34346155d479acdc5423afccdff79ce1fc66adfcc9de995cbec8a13acf", size = 172948, upload-time = "2026-10-24T20:40:10.189Z" },
+    { url = "https://files.pythonhosted.org/packages/bf/e4/bd8838244fd1309165c79e74af9a6b9e9e42fd0f2c24c75bee665fc9ba69/multidict-7.2.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:d37773029ba034a2cc970b6eeb67dad3bff9d894393c51f6bb1c6b4f563a032c", size = 103911, upload-time = "2026-10-24T20:40:13.517Z" },
     { url = "https://files.pythonhosted.org/packages/43/50/6bd8600b4843f0a9d939e0cc0f4160f4c727bd6c69e4f7e294a1caa93db8/multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:1fb8c1a3480c130c3a6422d5f16f3cad6552bf08c2089dd288ba7134649183b5", size = 516796, upload-time = "2026-10-24T20:40:13.481Z" },
     { url = "https://files.pythonhosted.org/packages/7b/9f/ae4d6c442e11aea5ff631f36e4e8d5ff4d1f4c330d2c2721cb729fa5eed6/multidict-7.2.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:d615377a8e7bfc4f1983ede3f411c2ac2b0f7c3053f262d0437b7d8bcc4485e3", size = 508675, upload-time = "2026-10-24T20:40:17.249Z" },
     { url = "https://files.pythonhosted.org/packages/9d/96/1aaad0e5df33f1f5af21775c411349c0234a6edd581ea403bc81919a6eab/multidict-7.2.1-py3-none-any.whl", hash = "sha256:08ea94663d9e7c25d14d78222f7aee906c472d4837766bec62477c38f6e419dc", size = 28145, upload-time = "2026-10-24T20:40:59.159Z" },
@@ -1667,6 +1704,8 @@ version = "2.4.6"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d0/ad/fed0499ce6a338d2a03ebae59cd15093910c8875328855781952abf6c2fe/numpy-2.4.6.tar.gz", hash = "sha256:f3a3570c4a2a16746ac2c31a7c7c7b0c186b95ce902e33db6f28094ed7387dda", size = 20735807, upload-time = "2026-05-18T23:37:14.07Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/ea/12/92c4c131527599e8288d6918e888d88726f84d805d784b771f32408aeaef/numpy-2.4.6-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:ebfb099f8dcf083deef3ac1ca4c1503f387cf76296fcb3816b66f5ecb5f54fdb", size = 14699246, upload-time = "2026-05-18T23:33:57.621Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/fe/c0a6b7b2ca128a8fb228575147073b660656734b8ebe4d76c8fd748dcc79/numpy-2.4.6-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:3213d622a0283a39a93d188f3cf72b26862df52fbb4ca3697f51705016523d41", size = 5204410, upload-time = "2026-05-18T23:34:00.302Z" },
     { url = "https://files.pythonhosted.org/packages/99/60/14115e6364fa676c5397c2ad3004e527e9aa487abf5d0706ec81bbd08529/numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:90f9849678c75fe7afa2d348ac842c168b0a4d3d61919687216dfc547976d853", size = 16645538, upload-time = "2026-05-18T23:34:09.265Z" },
     { url = "https://files.pythonhosted.org/packages/ef/fc/85b7c4eff9b4966ade25c2273cf7e7012e92366c032058653934b37de044/numpy-2.4.6-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:e5805d5a22fd19c8ccff10a9561f9df94436b0545619ea579db2d3c35294bce2", size = 18368541, upload-time = "2026-05-18T23:34:17.024Z" },
 ]
@@ -1710,7 +1749,7 @@ name = "nvidia-cudnn-cu12"
 version = "9.10.2.21"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-cublas-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ba/51/e123d997aa098c61d029f76663dedbfb9bc8dcf8c60cbd6adbe42f76d049/nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:949452be657fa16687d0930933f032835951ef0892b37d2d53824d1a84dc97a8", size = 706758467, upload-time = "2025-06-06T21:54:08.597Z" },
@@ -1721,7 +1760,7 @@ name = "nvidia-cufft-cu12"
 version = "11.3.0.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8f/16/73727675941ab8e6ffd86ca3a4b7b47065edcca7a997920b831f8147c99d/nvidia_cufft_cu12-11.3.0.4-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:ccba62eb9cef5559abd5e0d54ceed2d9934030f51163df018532142a8ec533e5", size = 200221632, upload-time = "2024-11-20T17:41:32.357Z" },
@@ -1750,9 +1789,9 @@ name = "nvidia-cusolver-cu12"
 version = "11.7.1.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-cusparse-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-nvjitlink-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-cublas-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-cusparse-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f0/6e/c2cf12c9ff8b872e92b4a5740701e51ff17689c4d726fca91875b07f655d/nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:e9e49843a7707e42022babb9bcfa33c29857a93b88020c4e4434656a655b698c", size = 158229790, upload-time = "2024-11-20T17:43:43.211Z" },
@@ -1764,7 +1803,7 @@ name = "nvidia-cusparse-cu12"
 version = "12.5.4.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/06/1e/b8b7c2f4099a37b96af5c9bb158632ea9e5d9d27d7391d7eb8fc45236674/nvidia_cusparse_cu12-12.5.4.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:7556d9eca156e18184b94947ade0fba5bb47d69cec46bf8660fd2c71a4b48b73", size = 216561367, upload-time = "2024-11-20T17:44:54.824Z" },
@@ -1927,6 +1966,7 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/33/01/d40b85317f86cf08d853a4f495195c73815fdf205eef3993821720274518/pandas-2.3.3.tar.gz", hash = "sha256:e05e1af93b977f7eafa636d043f9f94c7ee3ac81af99c13508215942e64c993b", size = 4495223, upload-time = "2025-09-29T23:34:51.853Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/5c/bd/bf8064d9cfa214294356c2d6702b716d3cf3bb24be59287a6a21e24cae6b/pandas-2.3.3-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:3fd2f887589c7aa868e02632612ba39acb0b8948faf5cc58f0850e165bd46f35", size = 10729618, upload-time = "2025-09-29T23:39:08.659Z" },
     { url = "https://files.pythonhosted.org/packages/e5/63/cd7d615331b328e287d8233ba9fdf191a9c2d11b6af0c7a59cfcec23de68/pandas-2.3.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b3d11d2fda7eb164ef27ffc14b4fcab16a80e1ce67e9f57e19ec0afaf715ba89", size = 12362693, upload-time = "2025-09-29T23:20:14.098Z" },
     { url = "https://files.pythonhosted.org/packages/87/21/84072af3187a677c5893b170ba2c8fbe450a6ff911234916da889b698220/pandas-2.3.3-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:371a4ab48e950033bcf52b6527eccb564f52dc826c02afd9a1bc0ab731bba084", size = 13450971, upload-time = "2025-09-29T23:20:41.344Z" },
 ]
@@ -1983,8 +2023,10 @@ version = "13.0.0"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz", hash = "sha256:cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510", size = 47058631, upload-time = "2026-10-16T22:18:09.718Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/39/4b/f2ed53d83aa44ac19599ac0a54897f867fafb95f406980d1e24083f8cbe3/pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:fc481f742ccda20e9ed760b8f978dff50f2a4e9bc253ac167fb0a05b0783ef52", size = 4852329, upload-time = "2026-10-16T22:15:46.284Z" },
     { url = "https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca", size = 7144542, upload-time = "2026-10-16T22:15:50.093Z" },
     { url = "https://files.pythonhosted.org/packages/a8/7c/45ee28531f89ee4582967d8a17f7a26d71ca64cd902b93c269590cd60a00/pillow-13.0.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:23edf4ec4b6f4f240e8df6e4985e9ee2ced86474632433e55fb1e2548744bf40", size = 7228137, upload-time = "2026-10-16T22:15:54.009Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/b0/2594f202d743a35d4fe80682bfd96f277e5ca7aecb27cf64ef5bfc1d000b/pillow-13.0.0-pp312-pypy312_pp80-macosx_11_0_arm64.whl", hash = "sha256:7e91e97a929232cdb828889ee6ad0e48d7f40f4ec38818f4e4a8968b2b1af22e", size = 4806808, upload-time = "2026-10-16T22:18:01.188Z" },
     { url = "https://files.pythonhosted.org/packages/7b/fe/a10aba5503ca13e9e009b8bd0a1a4ce5584bdce246245fd6f3a83701369c/pillow-13.0.0-pp312-pypy312_pp80-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e65dd6e75de67b2362a4fa3e16aa627595f65054dc4ec73d64680c84d592fa61", size = 6043514, upload-time = "2026-10-16T22:18:04.538Z" },
 ]
 
@@ -2061,6 +2103,8 @@ version = "0.5.4"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/b3/9a/9fbf4e4ec0c2d7f1c32519fff782ef467859b8faa9fbc5331a96f6395d43/propcache-0.5.4.tar.gz", hash = "sha256:ff6b113f50bc066a698db5d944d2c6dc7507168dd3341e255a8892fd0715a558", size = 61545, upload-time = "2026-09-16T00:17:14.386Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/71/cd/348d58f142aebc4873345c6b31087629182ca6e0f2b3caeaa528cf882eba/propcache-0.5.4-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:b28f41fa3b8c6900457f858ec5b03998f3a6d535fbc1bb2edec5961ea05ec429", size = 87285, upload-time = "2026-09-16T00:14:29.362Z" },
+    { url = "https://files.pythonhosted.org/packages/25/88/1d7df7201750b37765ef2b23bc1c526c028dadde80afa0f57a118fc01182/propcache-0.5.4-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:87a3caecf8095e48dc72f84bfa42e23a848cf410cc9cc13031fba4869b706a21", size = 52460, upload-time = "2026-09-16T00:14:31.692Z" },
     { url = "https://files.pythonhosted.org/packages/85/9f/83a07b6ec0e043c050cfdd35fb0cf1b7897b91d554d6eea293740309afe7/propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2814ecd8e818f487bee4b0f921bc4d1c176cc5fc71ac0f072d0fa67eda4ac14b", size = 250424, upload-time = "2026-09-16T00:14:36.894Z" },
     { url = "https://files.pythonhosted.org/packages/51/6f/eeca9647245d5f92e87d53e5f14335bb42fce1a7e6842c8045b364eded8b/propcache-0.5.4-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:8a235f73d6e020855dc29dff012d920c02ee0feab8d73a24185a7569f4be1161", size = 247134, upload-time = "2026-09-16T00:14:46.976Z" },
     { url = "https://files.pythonhosted.org/packages/f5/cd/785c64ed382f3f04201870267b02783f63b4678c2acfddc177a3ebcc2727/propcache-0.5.4-py3-none-any.whl", hash = "sha256:62c60aec739ed00124573cce1178138fd690c7676352d67a37328c1cf51d7468", size = 16338, upload-time = "2026-09-16T00:17:13.106Z" },
@@ -2072,6 +2116,7 @@ version = "7.36.2"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d9/89/5b8517baa72f84a67b8a307ba953c91057af618bf40bf676f3c03551f8f0/protobuf-7.36.2.tar.gz", hash = "sha256:497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb", size = 512737, upload-time = "2026-09-17T20:07:59.326Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/32/72/98342feb672507c8f3a69e34b4fa8961f608edba5c1a48a6f47156d92cb5/protobuf-7.36.2-cp310-abi3-macosx_10_9_universal2.whl", hash = "sha256:cbc70b17ee27e28894c7fee8bb04be1abead49e936bc70eb60052531eee2079e", size = 456039, upload-time = "2026-09-17T20:07:51.542Z" },
     { url = "https://files.pythonhosted.org/packages/db/f3/3996583dd2906297a637af12114deddf7658af6e683fedb83be061983fb5/protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl", hash = "sha256:89f23aa53c24553a2416fd4fd1ec06f74fa42b14b546d8883128813f775bbfd2", size = 343223, upload-time = "2026-09-17T20:07:54.931Z" },
     { url = "https://files.pythonhosted.org/packages/e4/04/d52c7016b04b6c5108f26691f9d33ec82a9b65d041f1a9c771137693d618/protobuf-7.36.2-py3-none-any.whl", hash = "sha256:bdb3a345d48db958e6ce1f18e508beb0cc981d64f24088427549c866cd039f1e", size = 179806, upload-time = "2026-09-17T20:07:58.211Z" },
 ]
@@ -2082,6 +2127,7 @@ version = "7.2.2"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz", hash = "sha256:0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372", size = 493740, upload-time = "2026-01-28T18:14:54.428Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/80/c4/f5af4c1ca8c1eeb2e92ccca14ce8effdeec651d5ab6053c589b074eda6e1/psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl", hash = "sha256:1a7b04c10f32cc88ab39cbf606e117fd74721c831c98a27dc04578deb0c16979", size = 129859, upload-time = "2026-01-28T18:15:23.795Z" },
     { url = "https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9", size = 155560, upload-time = "2026-01-28T18:15:25.976Z" },
     { url = "https://files.pythonhosted.org/packages/04/78/0acd37ca84ce3ddffaa92ef0f571e073faa6d8ff1f0559ab1272188ea2be/psutil-7.2.2-cp36-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:b58fabe35e80b264a4e3bb23e6b96f9e45a3df7fb7eed419ac0e5947c61e47cc", size = 148266, upload-time = "2026-01-28T18:15:31.597Z" },
 ]
@@ -2110,6 +2156,7 @@ version = "26.0.1"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/bc/5e/9cb2a56d5e293aab4e2fbecc5b0620d93227d66b8d5a63c554c31e1f80fe/pyarrow-26.0.1.tar.gz", hash = "sha256:93affcbd8a343e98dc19e9ec8fe17271ebf8fe98102d8b7454175074409f8b72", size = 1237985, upload-time = "2026-11-03T10:54:17.563Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/61/81/dc5814d61f8c956363e81bcaba61b4712a5d227324d40c766b3858160711/pyarrow-26.0.1-cp312-cp312-macosx_12_0_arm64.whl", hash = "sha256:217497a51fd41abb74502ba2f4900872e0944c226945c02ee8a1cb4f81df3392", size = 37290209, upload-time = "2026-11-03T10:49:25.185Z" },
     { url = "https://files.pythonhosted.org/packages/d3/79/e2fc9b1317b7a21e7bcd57eb035cac3fe72f47af3efe2ec3b4dea9a08a04/pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:c718bf97a92a6dea97fd1062c3b9f9e2e83cb9cc926e752289fa4ffff41738f9", size = 55043763, upload-time = "2026-11-03T10:49:45.732Z" },
     { url = "https://files.pythonhosted.org/packages/d1/b1/c91322fc4c1800c1f7dd78f911b1dd74187acaeb246d86478a0f064f6af5/pyarrow-26.0.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:73534fbda7f73cab0791b569b93112d4c9e1546cedd0f309d1f69889beb6a08f", size = 58625736, upload-time = "2026-11-03T10:50:01.442Z" },
 ]
@@ -2168,8 +2215,10 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/fb/63/0ceb815a7762576027ce388544c573d440574f95afb1302a2496b96db548/pydantic_core-2.50.5.tar.gz", hash = "sha256:1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d", size = 523285, upload-time = "2026-11-19T12:56:38.067Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/9f/6f/4e172894c2a4ca3bacd6c5f823ea5576df25eafe7593ffeb3576895b92aa/pydantic_core-2.50.5-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:a9bcf23628860d5a90cacdc188ee3b7d0547a38eb985214f03e7002a6ca0e558", size = 2111013, upload-time = "2026-11-19T12:54:04.084Z" },
     { url = "https://files.pythonhosted.org/packages/be/5b/897bf2e3cc5f65dc01507d90323c13cab659c0432cc3c70b353e5be40f2f/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d", size = 2264846, upload-time = "2026-11-19T12:54:13.244Z" },
     { url = "https://files.pythonhosted.org/packages/08/b6/697b1f2af3fc0ea26934dc269458d72ef2340797a9dbe60e79ca36a589f9/pydantic_core-2.50.5-cp312-cp312-musllinux_1_1_x86_64.whl", hash = "sha256:3cf575867ecaf89aca440e5a4253d2facf1ca37bab30a4e8c205ec611228126a", size = 2501161, upload-time = "2026-11-19T12:54:18.653Z" },
+    { url = "https://files.pythonhosted.org/packages/27/45/1cba006b06e017732c40960bce5bd7a17ec4fc6f49bea40435517e3124a4/pydantic_core-2.50.5-graalpy312-graalpy250_312_native-macosx_11_0_arm64.whl", hash = "sha256:851a78a30265bb203186fd0e19712c1a4431083eb5a1e1715f758a029cd8aa6e", size = 2053985, upload-time = "2026-11-19T12:56:13.736Z" },
     { url = "https://files.pythonhosted.org/packages/d4/d1/a720b66b4e13e0b5623370bd71b1e376a193d92e20e7dbef7748678c00df/pydantic_core-2.50.5-graalpy312-graalpy250_312_native-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:98b92dad690e6578cc0b504eda53d53adaa4f34bd09c97a547a957e419544eb7", size = 2283625, upload-time = "2026-11-19T12:56:16.458Z" },
 ]
 
@@ -2220,14 +2269,14 @@ wheels = [
 
 [[package]]
 name = "python-discovery"
-version = "1.9.12"
+version = "1.9.15"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "filelock" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6a/8a/53cb3824e3537c053b38f0c6d7d7b4d3c51ef12dce3302a7827de2592ab2/python_discovery-1.9.12.tar.gz", hash = "sha256:93619c779007782b254b76b3c1015707534eea8fc06e0a4a2ca9140c80671b4e", size = 156644, upload-time = "2026-12-12T15:56:08.162Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bb/5b/1d6f44ff97f88e99aa3aded23f86bf39b31344f5264624075d9e460a780c/python_discovery-1.9.15.tar.gz", hash = "sha256:8d15f34d9132be6d6c9aa3293f46a793341172c5f12aeefd591daa3adcc61d12", size = 158630, upload-time = "2026-12-18T23:31:10.6Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a8/8e/92151d39ce927d3c568748eca74c06b20ead0ff64d96f33f800cc0d69c96/python_discovery-1.9.12-py3-none-any.whl", hash = "sha256:097f976582fd19a46aa223d91a36f8b1778f5739724623d7df18bd4165cecd2b", size = 100961, upload-time = "2026-12-12T15:56:07.026Z" },
+    { url = "https://files.pythonhosted.org/packages/8c/3e/143a040cc5e561e405a4843c36bfd69a6918eb5467bb901b1a0d7c39788f/python_discovery-1.9.15-py3-none-any.whl", hash = "sha256:00d778df9a6305af0e7dbbe86a5c383f9e6e7480e847b4d7fa0b7675f4c4a63f", size = 101520, upload-time = "2026-12-18T23:31:09.391Z" },
 ]
 
 [[package]]
@@ -2284,6 +2333,7 @@ version = "6.0.4"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz", hash = "sha256:e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a", size = 136336, upload-time = "2026-11-20T23:37:05.977Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/c7/30/efaabf2d135d11f32cbd4752f3b7df0d592894ee3ca252bbba013a7d5891/pyyaml-6.0.4-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:4d30c2f186612bd2f9f07c08a4c96721af59cfc8da3ec7cb27dfa2834e8bb019", size = 179510, upload-time = "2026-11-20T23:35:01.826Z" },
     { url = "https://files.pythonhosted.org/packages/94/80/1d27f7084b983b7cfd1fb35e65a38276d9eddfdcdabc0922bb26cf9521bc/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0", size = 849249, upload-time = "2026-11-20T23:35:05.457Z" },
     { url = "https://files.pythonhosted.org/packages/05/bb/f7df529541b98113bea84129a78f93c3889acb08385ca25f9786823dce67/pyyaml-6.0.4-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:f5c410f9e2ffc9286279a46f2e8c107edaf3b1123510af59c828a9c15b23c9db", size = 825424, upload-time = "2026-11-20T23:35:07.783Z" },
 ]
@@ -2297,8 +2347,10 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e2/e1/ea46ab0d707219c098065a37d2add5b53d3b124241aa19429bcd0863e5b4/pyzmq-27.3.0.tar.gz", hash = "sha256:bbedb3d1d99babc625f1dd9d7438acefd442b36b75073fd6bc1ef7c0a4b96d56", size = 293249, upload-time = "2026-11-04T00:31:33.068Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/b5/9e/6663ccc8c1af4e7db85de65921560a8058ad4ad4c40ebc49af4b1164f01a/pyzmq-27.3.0-cp312-abi3-macosx_10_15_universal2.whl", hash = "sha256:15155fd8f308d3bd47f67a8f6cc809f9db90abbf63c514c384a17622e2cf080f", size = 1232964, upload-time = "2026-11-04T00:29:09.922Z" },
     { url = "https://files.pythonhosted.org/packages/2c/62/e4721d8b8b9de685323717489a408521067a786cabc2b73ccd91aa9b9077/pyzmq-27.3.0-cp312-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:858fe25231e0fd8612da142efde019faa5ef63fa150a821a27870e791b38c798", size = 855178, upload-time = "2026-11-04T00:29:13.042Z" },
     { url = "https://files.pythonhosted.org/packages/9c/b4/0d91b1e5ea8d659c1014ef39acfda279f4768fc4043120e98b764a59f1c9/pyzmq-27.3.0-cp312-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:d317685b83663fbd03ca8b5c34add7463e9bed094e3e1a69d2a895130b64ffaf", size = 1893864, upload-time = "2026-11-04T00:29:22.451Z" },
+    { url = "https://files.pythonhosted.org/packages/a1/9e/699898cdd86e4cd4bc20547b9f1bce24c58900f51e6a9d5fad03c2890407/pyzmq-27.3.0-pp312-pypy312_pp80-macosx_11_0_arm64.whl", hash = "sha256:18da98ce26045ef503b42a3f98fc2a2af0cdb2af87dc0594852fa5cea3795427", size = 632027, upload-time = "2026-11-04T00:31:14.338Z" },
     { url = "https://files.pythonhosted.org/packages/b4/37/c4cf124d820495c5549b3f606b1292949c9e2053467309a7e1baaf0c3784/pyzmq-27.3.0-pp312-pypy312_pp80-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:51e1358fabf41920d69cab170495b6e263680797ac5b80ace1b5cf1eb2d89642", size = 761485, upload-time = "2026-11-04T00:31:17.817Z" },
 ]
 
@@ -2370,10 +2422,23 @@ version = "2026.9.1"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/42/68/3bd46b8a5e01d3c2ebdf9c5e9497912e3fe0cde02bac21a7130ca866e403/rpds_py-2026.9.1.tar.gz", hash = "sha256:4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12", size = 63948, upload-time = "2026-10-04T16:32:36.469Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/90/81/ac6a0d064982251856ce009c9e1dd51a34110b3c055aa7d1aad18b4899a3/rpds_py-2026.9.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:e21c1429e205828ea886a2293a4a2c8e01f4c25d9893ca330e97a6cf73f52e7b", size = 341380, upload-time = "2026-10-04T16:29:17.706Z" },
     { url = "https://files.pythonhosted.org/packages/1d/6d/b26eb1e75395925b3a142ed351cbed2ec8212f5c9d937aee3df32c701baa/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab", size = 371261, upload-time = "2026-10-04T16:29:25.1Z" },
     { url = "https://files.pythonhosted.org/packages/fb/bc/92a4ecf27301b886232a413360f6b348a81d55ffef654f2ebda5970ebc3d/rpds_py-2026.9.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:46d80bc76b51a6c24f9944368c28d38b8bcbcea1da4f2f8d3ebc31a67e8c6ec6", size = 578509, upload-time = "2026-10-04T16:29:33.01Z" },
     { url = "https://files.pythonhosted.org/packages/32/c3/bb59ba16a6b4a57995d15b8c04c00f28df3b938c4dcdde48fbe0f73edb0c/rpds_py-2026.9.1-pp312-pypy312_pp73-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:d1028417bb44037eb3069c1009bd7b7277212876cda22fbe565b0bca9fab6d2c", size = 380748, upload-time = "2026-10-04T16:32:17.727Z" },
     { url = "https://files.pythonhosted.org/packages/ba/a5/9672e532fe02cd3b92c78cfd8743abca939d96853006c63835009a1ecb6f/rpds_py-2026.9.1-pp312-pypy312_pp73-musllinux_1_2_x86_64.whl", hash = "sha256:6b9bf3135b4ad5981df9a73d71a35272d650a2985ae9c2746357b24d59de2448", size = 591126, upload-time = "2026-10-04T16:32:29.274Z" },
+    { url = "https://files.pythonhosted.org/packages/b7/55/4b2fa381a583760aea5c92841e4e928a358e1c6511b129219e9c2826a226/rpds_py-2026.9.1-pp312-pypy312_pp80-macosx_11_0_arm64.whl", hash = "sha256:b242c27c8f836305a4a72df9cdd564386ac57b807bd252a063223331c9316b37", size = 346877, upload-time = "2026-10-04T16:32:34.061Z" },
+]
+
+[[package]]
+name = "ruff"
+version = "0.17.7"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/5d/6e/144432ea761177edcc09d4e31d9ef7492ef83ca0fdafe0be5869b32080f8/ruff-0.17.7.tar.gz", hash = "sha256:74362b58b8ddc34a6f7072b338e2d03022c4469debaad8a9b8079fe8ee73cc8c", size = 6142063, upload-time = "2026-12-10T16:23:56.579Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/95/ba/472b7559ae031eef324085e211213ebdefc908ee7ef59e3ce6dd203b9bd5/ruff-0.17.7-py3-none-macosx_11_0_arm64.whl", hash = "sha256:3a1bbc782cf763ebb988372c60d63ec789b57909acbe755e68d1c1a797f0c90e", size = 9605370, upload-time = "2026-12-10T16:21:43.033Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/91/9dba1e7cc912be9b9936688a48a49856bf3d5122a1f8120484c91eb8920a/ruff-0.17.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:2efb76d650e55ea77211887e8ebfad1ba419e289fe17ec2db543bdc07553489f", size = 10725178, upload-time = "2026-12-10T16:21:55.059Z" },
+    { url = "https://files.pythonhosted.org/packages/a5/81/c26f110ed57b624e7f4037de497091a4e298166c4c545fd63665fd5f3a30/ruff-0.17.7-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:92210232f44599ec0eebe5ab3464064f73a4c0472ecc40b7e6d5c7cc2a7542fe", size = 10880462, upload-time = "2026-12-10T16:23:46.975Z" },
 ]
 
 [[package]]
@@ -2389,6 +2454,7 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d2/eb/eaf5e07fcc0da7149b0e084f24e54edd7441b9a89ce7e034032ae97fe3a0/scikit_learn-1.9.1.tar.gz", hash = "sha256:629cada3e33e2b9bf376cdc7614a47a4140b8aedc1d836579e359736fbd82977", size = 7786908, upload-time = "2026-09-10T18:34:04.679Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/60/ea/57e57539ce175d774fc291ed091b0a6d756854b92cd92554c6bb4d0ae498/scikit_learn-1.9.1-cp312-cp312-macosx_12_0_arm64.whl", hash = "sha256:8c14ce41d561f7749f990b41d6703fe02c4669fbc485e598e069e0a1967b488e", size = 8295541, upload-time = "2026-09-10T18:32:45.069Z" },
     { url = "https://files.pythonhosted.org/packages/8e/57/a50162f3d29feb979ab6347c6debda506dfb525bcff3c50dd17606651c7e/scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e5d7b18a5b9dca241a74695f3275fa4c895a9dadc72b3d8df5fa9d1083c9b83e", size = 9166043, upload-time = "2026-09-10T18:32:49.343Z" },
 ]
 
@@ -2401,6 +2467,8 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7e/74/66de6258867beb2ef08f35f9f2ac017a52cacd5081714d239ff1a442d458/scipy-1.18.1.tar.gz", hash = "sha256:52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307", size = 30781235, upload-time = "2026-08-21T23:28:50.599Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/05/4a/78c6285577c375e7cf27277ea8ee6961224327f1e1a0c44af5f17f23635c/scipy-1.18.1-cp312-cp312-macosx_12_0_arm64.whl", hash = "sha256:e708533e8b2ae2497d65346538a7dcc92814410b25b81432eac66de0f2af8265", size = 28733332, upload-time = "2026-08-21T23:23:50.015Z" },
+    { url = "https://files.pythonhosted.org/packages/a5/f6/a5b82f8abbe14d134691b8b903696f701d25a081353a29dc655c364d9e62/scipy-1.18.1-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:7bbf207c4453ce1ad2e00b17313852b33310b83090c2311bdaf97f93c0380d12", size = 20475078, upload-time = "2026-08-21T23:23:54.138Z" },
     { url = "https://files.pythonhosted.org/packages/df/64/ff35eb9e54894cf471ff4716abd3c81eb0a0626869217ce3e6ba4ccf17d7/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218", size = 35344199, upload-time = "2026-08-21T23:24:07.844Z" },
     { url = "https://files.pythonhosted.org/packages/91/4c/075e4f66471bac101141ac739e9e135549be1bae584571bd03a530c056e1/scipy-1.18.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:d2924a03db38dc2e848bca2fe9f077dafb891480b91a00a0963a8cf86dfc31c1", size = 37480330, upload-time = "2026-08-21T23:24:19.608Z" },
 ]
@@ -2477,7 +2545,8 @@ dependencies = [
 
 [package.optional-dependencies]
 cpu = [
-    { name = "torch", version = "2.9.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" } },
+    { name = "torch", version = "2.9.1", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra == 'extra-10-smart-grid-cpu') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "torch", version = "2.9.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
 ]
 cpu-rl = [
     { name = "grid2op" },
@@ -2486,11 +2555,13 @@ cpu-rl = [
     { name = "mlflow" },
     { name = "stable-baselines3" },
     { name = "tensorboard" },
-    { name = "torch", version = "2.9.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" } },
+    { name = "torch", version = "2.9.1", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "torch", version = "2.9.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
     { name = "wandb" },
 ]
 cuda = [
-    { name = "torch", version = "2.9.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" } },
+    { name = "torch", version = "2.9.1", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "torch", version = "2.9.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl')" },
 ]
 cuda-rl = [
     { name = "grid2op" },
@@ -2499,7 +2570,8 @@ cuda-rl = [
     { name = "mlflow" },
     { name = "stable-baselines3" },
     { name = "tensorboard" },
-    { name = "torch", version = "2.9.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" } },
+    { name = "torch", version = "2.9.1", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "torch", version = "2.9.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl')" },
     { name = "wandb" },
 ]
 kaggle = [
@@ -2511,6 +2583,7 @@ dev = [
     { name = "nbstripout" },
     { name = "pre-commit" },
     { name = "pytest" },
+    { name = "ruff" },
 ]
 
 [package.metadata]
@@ -2534,10 +2607,14 @@ requires-dist = [
     { name = "stable-baselines3", marker = "extra == 'cuda-rl'" },
     { name = "tensorboard", marker = "extra == 'cpu-rl'" },
     { name = "tensorboard", marker = "extra == 'cuda-rl'" },
-    { name = "torch", marker = "extra == 'cpu'", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "smart-grid", extra = "cpu" } },
-    { name = "torch", marker = "extra == 'cpu-rl'", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "smart-grid", extra = "cpu-rl" } },
-    { name = "torch", marker = "extra == 'cuda'", index = "https://download.pytorch.org/whl/cu126", conflict = { package = "smart-grid", extra = "cuda" } },
-    { name = "torch", marker = "extra == 'cuda-rl'", index = "https://download.pytorch.org/whl/cu126", conflict = { package = "smart-grid", extra = "cuda-rl" } },
+    { name = "torch", marker = "sys_platform == 'linux' and extra == 'cpu'", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "smart-grid", extra = "cpu" } },
+    { name = "torch", marker = "sys_platform == 'linux' and extra == 'cpu-rl'", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "smart-grid", extra = "cpu-rl" } },
+    { name = "torch", marker = "sys_platform == 'linux' and extra == 'cuda'", index = "https://download.pytorch.org/whl/cu126", conflict = { package = "smart-grid", extra = "cuda" } },
+    { name = "torch", marker = "sys_platform == 'linux' and extra == 'cuda-rl'", index = "https://download.pytorch.org/whl/cu126", conflict = { package = "smart-grid", extra = "cuda-rl" } },
+    { name = "torch", marker = "sys_platform != 'linux' and extra == 'cpu'" },
+    { name = "torch", marker = "sys_platform != 'linux' and extra == 'cpu-rl'" },
+    { name = "torch", marker = "sys_platform != 'linux' and extra == 'cuda'" },
+    { name = "torch", marker = "sys_platform != 'linux' and extra == 'cuda-rl'" },
     { name = "wandb", marker = "extra == 'cpu-rl'" },
     { name = "wandb", marker = "extra == 'cuda-rl'" },
 ]
@@ -2548,6 +2625,7 @@ dev = [
     { name = "nbstripout", specifier = ">=0.9.2" },
     { name = "pre-commit", specifier = ">=4.7.0" },
     { name = "pytest", specifier = ">=9.2.0" },
+    { name = "ruff", specifier = ">=0.17.0" },
 ]
 
 [[package]]
@@ -2586,6 +2664,7 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/3f/69/b87a540f6888ebc1f63a6e6138e8dc0827331a9be7c5eb15e3bd40a76281/sqlalchemy-2.1.9.tar.gz", hash = "sha256:d700a8b2edfb26282a470333d6bc4a454c4acda4d201a3bea7b72fa76c217d28", size = 10657094, upload-time = "2026-11-16T21:01:00.284Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/09/9f/b737dd4d32244ceb00d9e37faba481a6c3901a74e62db9d50c146cf809a0/sqlalchemy-2.1.9-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:b142698c27f862694f0d37c17d7e90064f3bbc7606185ce30e58bf347c356fb8", size = 2484722, upload-time = "2026-11-16T21:16:38.251Z" },
     { url = "https://files.pythonhosted.org/packages/6d/87/83ee27f8d47ad9b4aacc2cde7bdcd80115f6aba5d1b3c51b7bce9ff099c3/sqlalchemy-2.1.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:fcff5267a11d865efaff9ffc37ba3c8eab775bb4f4880a957c13dd7e63df5469", size = 4747542, upload-time = "2026-11-16T21:32:09.062Z" },
     { url = "https://files.pythonhosted.org/packages/8b/d9/7109d63dd62d0a7d6862884cee969897af0989a53e0504cd092e9b4d8d1b/sqlalchemy-2.1.9-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:3c05f8823fa9e1d09f8c3751adb26c830b3416726210a0e9242b6638c2bdd3dd", size = 4694961, upload-time = "2026-11-16T21:32:11.699Z" },
     { url = "https://files.pythonhosted.org/packages/7a/ee/9926603a1f7e88b41bc0d1e068e889fc84981553fb4e6037426d6b174da3/sqlalchemy-2.1.9-py3-none-any.whl", hash = "sha256:449fed5c2caa3b278cc57499d09db001fb3f28dc7f18affc48142aee4dcc0cdf", size = 2071860, upload-time = "2026-11-16T21:16:28.413Z" },
@@ -2608,8 +2687,9 @@ dependencies = [
     { name = "cloudpickle" },
     { name = "gymnasium" },
     { name = "numpy" },
-    { name = "torch", version = "2.9.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "extra == 'extra-10-smart-grid-cpu-rl' or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "torch", version = "2.9.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "torch", version = "2.9.1", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra == 'extra-10-smart-grid-cpu-rl') or (sys_platform != 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "torch", version = "2.9.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "torch", version = "2.9.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ab/86/fb86bf20bc2321d14a5a40221119043186efaebe2490e1038d17e4a4783e/stable_baselines3-2.9.2.tar.gz", hash = "sha256:8af267e9513343f481b3f0680b7740ad79a746873db24f18a9fb2edcbd9a2df7", size = 223761, upload-time = "2026-10-26T09:35:30.876Z" }
 wheels = [
@@ -2729,19 +2809,40 @@ wheels = [
 
 [[package]]
 name = "torch"
+version = "2.9.1"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "platform_machine == 'arm64' and sys_platform == 'darwin'",
+]
+dependencies = [
+    { name = "filelock", marker = "sys_platform != 'linux'" },
+    { name = "fsspec", marker = "sys_platform != 'linux'" },
+    { name = "jinja2", marker = "sys_platform != 'linux'" },
+    { name = "networkx", marker = "sys_platform != 'linux'" },
+    { name = "setuptools", marker = "sys_platform != 'linux'" },
+    { name = "sympy", marker = "sys_platform != 'linux'" },
+    { name = "typing-extensions", marker = "sys_platform != 'linux'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/19/17/e377a460603132b00760511299fceba4102bd95db1a0ee788da21298ccff/torch-2.9.1-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:27331cd902fb4322252657f3902adf1c4f6acad9dcad81d8df3ae14c7c4f07c4", size = 899742281, upload-time = "2025-11-12T15:22:17.602Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/ab/07739fd776618e5882661d04c43f5b5586323e2f6a2d7d84aac20d8f20bd/torch-2.9.1-cp312-none-macosx_11_0_arm64.whl", hash = "sha256:c0d25d1d8e531b8343bea0ed811d5d528958f1dcbd37e7245bc686273177ad7e", size = 74479191, upload-time = "2025-11-12T15:21:25.816Z" },
+]
+
+[[package]]
+name = "torch"
 version = "2.9.1+cpu"
 source = { registry = "https://download.pytorch.org/whl/cpu" }
 resolution-markers = [
     "platform_machine == 'x86_64' and sys_platform == 'linux'",
 ]
 dependencies = [
-    { name = "filelock", marker = "extra == 'extra-10-smart-grid-cpu' or extra == 'extra-10-smart-grid-cpu-rl' or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "fsspec", marker = "extra == 'extra-10-smart-grid-cpu' or extra == 'extra-10-smart-grid-cpu-rl' or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "jinja2", marker = "extra == 'extra-10-smart-grid-cpu' or extra == 'extra-10-smart-grid-cpu-rl' or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "networkx", marker = "extra == 'extra-10-smart-grid-cpu' or extra == 'extra-10-smart-grid-cpu-rl' or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "setuptools", marker = "extra == 'extra-10-smart-grid-cpu' or extra == 'extra-10-smart-grid-cpu-rl' or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "sympy", marker = "extra == 'extra-10-smart-grid-cpu' or extra == 'extra-10-smart-grid-cpu-rl' or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "typing-extensions", marker = "extra == 'extra-10-smart-grid-cpu' or extra == 'extra-10-smart-grid-cpu-rl' or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "filelock", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "fsspec", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "jinja2", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "networkx", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "setuptools", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "sympy", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "typing-extensions", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl')" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:7417d8c565f219d3455654cb431c6d892a3eb40246055e14d645422de13b9ea1", upload-time = "2026-01-23T15:13:04Z" },
@@ -2755,29 +2856,29 @@ resolution-markers = [
     "platform_machine == 'x86_64' and sys_platform == 'linux'",
 ]
 dependencies = [
-    { name = "filelock", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "fsspec", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "jinja2", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "networkx", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-cublas-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-cuda-cupti-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-cuda-nvrtc-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-cuda-runtime-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-cudnn-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-cufft-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-cufile-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-curand-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-cusolver-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-cusparse-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-cusparselt-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-nccl-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-nvjitlink-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-nvshmem-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "nvidia-nvtx-cu12", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "setuptools", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "sympy", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "triton", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
-    { name = "typing-extensions", marker = "(extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra != 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "filelock", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "fsspec", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "jinja2", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "networkx", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-cublas-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-cuda-cupti-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-cuda-nvrtc-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-cuda-runtime-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-cudnn-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-cufft-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-cufile-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-curand-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-cusolver-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-cusparse-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-cusparselt-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-nccl-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-nvshmem-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "nvidia-nvtx-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "setuptools", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "sympy", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "triton", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
+    { name = "typing-extensions", marker = "(sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda') or (sys_platform == 'linux' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu-rl' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cuda' and extra == 'extra-10-smart-grid-cuda-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cpu-rl') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda') or (extra == 'extra-10-smart-grid-cpu' and extra == 'extra-10-smart-grid-cuda-rl')" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cu126/torch-2.9.1%2Bcu126-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:67e9b1054f435d33af6fa67343f93d73dc2d37013623672d6ffb24ce39b666c2", upload-time = "2026-01-26T16:43:45Z" },
@@ -2789,6 +2890,7 @@ version = "6.6.1"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/64/2b/8ff2b41620cbba0eeb0862fed21dcaa5a2ad36c6dd9bb465f9ff7a147be2/tornado-6.6.1.tar.gz", hash = "sha256:28e6311402af59c8b02e3fa0f5e7d8eb465b25081381803b127d97e6a4395d5a", size = 623388, upload-time = "2026-11-09T21:09:22.71Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/77/d3/ef3a4d38d1a72c52ad07483ed760dbb93027d28f19c3a2d98148abdd63e1/tornado-6.6.1-cp311-abi3-macosx_10_9_universal2.whl", hash = "sha256:a8d3e6acde5a80d13b13b5e4c7c226ca682f31d0a62b6c33cea038714bc2de1b", size = 533249, upload-time = "2026-11-09T21:08:22.475Z" },
     { url = "https://files.pythonhosted.org/packages/38/4d/c65ea949a3cdc185f1afac8c337074d4f2d029b48293d2db4d2c3dea4849/tornado-6.6.1-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:1b6ff57cc69b339f8feb9e7b567b0e0eacb16bfaf234159496623ef7a67ba640", size = 534470, upload-time = "2026-11-09T21:08:24.27Z" },
     { url = "https://files.pythonhosted.org/packages/18/11/b5107ac6a278387635d73d283e7ab5a5c76fb8ccf402efa57006ea25852f/tornado-6.6.1-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:6596f3e939962f13099ce8d1a96b83226e908ca369b193370a6efa84585a1601", size = 534676, upload-time = "2026-11-09T21:08:37.209Z" },
 ]
@@ -2907,7 +3009,7 @@ wheels = [
 
 [[package]]
 name = "virtualenv"
-version = "21.17.5"
+version = "21.19.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "distlib" },
@@ -2916,9 +3018,9 @@ dependencies = [
     { name = "platformdirs" },
     { name = "python-discovery" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5f/29/1a2afd47532a4cd4e86ca275ee25ef88e51450de129e8ab0844a3eff0a3a/virtualenv-21.17.5.tar.gz", hash = "sha256:b72bad7321b6ef64c933d54c6249b6f1b33b5e69739a70426046f01dcc102622", size = 3065617, upload-time = "2026-12-12T16:18:35.404Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d8/fe/7ffc0db3b7c8b7e0dcfbfd5e4299022eaf6d49dcb826fd7fb3e614bce2ba/virtualenv-21.19.0.tar.gz", hash = "sha256:123b198e16bd4700b02c01513d1c3c4e97fb0efb19cdb76c434bb1a3585e9d05", size = 3071369, upload-time = "2026-12-18T00:03:13.501Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ac/93/8543497e133b6d9494412b2c5fae4e79bd5dbe73b29ff09b5c57ff855947/virtualenv-21.17.5-py3-none-any.whl", hash = "sha256:29b636fa839139eaf473a5cbb6ef4459af1ed8bb9b4b0be5dcc337f42a3073a6", size = 3012764, upload-time = "2026-12-12T16:18:33.453Z" },
+    { url = "https://files.pythonhosted.org/packages/03/a2/03d05e41314b1367e214637e4a0fd1d9da95f419fe79207302cb6f5635ea/virtualenv-21.19.0-py3-none-any.whl", hash = "sha256:184ab6a8b4653ad148ab9bedab2c8b5c79c83736b3a7ece1d5c629780cccbb5b", size = 3015050, upload-time = "2026-12-18T00:03:11.133Z" },
 ]
 
 [[package]]
@@ -2942,6 +3044,7 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/14/07/20b18fd0d9045373b9c4302cab690508b59345940f0ac58e045d858a253c/wandb-0.31.2.tar.gz", hash = "sha256:27b093559e0d46600df5f06416d4b2491ae35eae5f9a60bc5d8f8df1284a882a", size = 40820665, upload-time = "2026-11-21T01:10:09.274Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/62/1f/f45fc807353ab88894b0bc5f6b9f06e6136a9e7624945ca7ea2024f6dc7f/wandb-0.31.2-py3-none-macosx_13_0_arm64.whl", hash = "sha256:8e4afd2684847f747a3b4b745191659d5bd9fa0ba478cde9f45e165cb1e3dcdf", size = 18869486, upload-time = "2026-11-21T01:09:45.003Z" },
     { url = "https://files.pythonhosted.org/packages/1c/de/3e273dd52abdcdf6f3f42587624c3af4a5aa5874a4ad7484b33ef51eefdf/wandb-0.31.2-py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:d47d0c5ebcb5f91e4acb5e1546a8f553fa9e5590629c2fe24e666b98dc5ca3fb", size = 20852411, upload-time = "2026-11-21T01:09:53.949Z" },
     { url = "https://files.pythonhosted.org/packages/bc/bb/02b0b2e6d69829c12dbc58dcabc89e525f88cc7936cdcee8ae89c76ca3fb/wandb-0.31.2-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:ba2bc69e062c1b4d7898cd8ff7b579bf261d2895ebced84e95467958dab1c122", size = 21029315, upload-time = "2026-11-21T01:10:00.091Z" },
 ]
@@ -2952,6 +3055,7 @@ version = "0.9.5"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz", hash = "sha256:713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80", size = 1020887, upload-time = "2026-11-21T21:40:03.823Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/34/65/12f5f1afd3bb6a2ac4b56ee71b43ac18d384f348daf2e20ede7b335a5a19/wcwidth-0.9.5-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:a7e0ccc62c7171a8f6b47f7127559e8d9fbfa36d36dfffefb409655dd669717d", size = 640980, upload-time = "2026-11-21T21:39:20.52Z" },
     { url = "https://files.pythonhosted.org/packages/5a/cb/55c50713af3697d7dc88b99763826e77ac1e5cec515670c9400a6dee980e/wcwidth-0.9.5-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:61ffb194ccf2224ff552b46912aa44f1bc841f8ef751b193335b317a286b7c03", size = 822732, upload-time = "2026-11-21T21:39:25.267Z" },
     { url = "https://files.pythonhosted.org/packages/f1/e2/19ae4d788ad8f92c4ef728fe6b83dffb30c8d1b3f1f209ed1e5c44563414/wcwidth-0.9.5-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:76523d4013b1373b74654b19f4c68ce2af2deb00bacdd7ef497403eeeaff2ec6", size = 835962, upload-time = "2026-11-21T21:39:30.032Z" },
     { url = "https://files.pythonhosted.org/packages/ca/77/61587cff9534a911b3116009f42de1edb2fa12bbb7c45ca92c4a415993f1/wcwidth-0.9.5-py3-none-any.whl", hash = "sha256:ef205150ff317032d633de2d8ca26d03dc8d5ba6a00294f6acfd1d0cfe1365d6", size = 329353, upload-time = "2026-11-21T21:40:02.438Z" },
@@ -3011,10 +3115,13 @@ version = "4.1.0"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/c9/b5/3d11d3830ace56d67ea83136c24385c3b07da5a9bc62b73b0b94ac096da3/xxhash-4.1.0.tar.gz", hash = "sha256:c9b288e4c1f5dae54417bc8a05e6f6daf505783d916b4783f4dd2f2e7d5db486", size = 114122, upload-time = "2026-11-09T13:47:33.276Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/fb/f8/80abe5afa45bea5f5a5c310d3084c7f3cf298e19a56f86046d3a3641beab/xxhash-4.1.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:163e47667ae6449ddbcb58aff4b9a32e937473cdca927fe74e0685919b226d88", size = 36867, upload-time = "2026-11-09T13:46:49.816Z" },
     { url = "https://files.pythonhosted.org/packages/c8/6e/fafa2dad5450701c525c27c05f2d93228af263679959bf4ed552840f1d04/xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:34b86625dc36b54403b525e1d7b74a64343d9b65cee6e94872c6bd70722267ac", size = 472238, upload-time = "2026-11-09T13:46:55.414Z" },
     { url = "https://files.pythonhosted.org/packages/d1/b9/a247c41dc8da68ed622c15e1cb215d0dba0c5028086a3ff56ddda7968f59/xxhash-4.1.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:603ff2f537328c225b1fb2e585c86bbc14eeecf9807434597a2c2beb7754d5d3", size = 454326, upload-time = "2026-11-09T13:46:52.158Z" },
     { url = "https://files.pythonhosted.org/packages/25/81/628edafaf44feda1433563119da19bca5fab90590f82118b1affb85cdd76/xxhash-4.1.0-cp312-cp312-pyemscripten_2024_0_wasm32.whl", hash = "sha256:5a46ad49e39949f7036b59b63a76ecf699cbc883f68c709c215a409845e293c5", size = 21029, upload-time = "2026-11-09T13:46:54.183Z" },
+    { url = "https://files.pythonhosted.org/packages/1f/de/f52aaf9b0bd9a53c7b079c40c1c9a72a6a5f3dad2541113e7fdef922c4be/xxhash-4.1.0-graalpy312-graalpy250_312_native-macosx_11_0_arm64.whl", hash = "sha256:ca7b167cdf6b2c2729cbd2bd6c33e4c1c1ab799890345ce38117b31dcacfea3a", size = 34389, upload-time = "2026-11-09T13:49:02.357Z" },
     { url = "https://files.pythonhosted.org/packages/88/33/f055ab55cfbdc35dbe75639ce24930513710376550a927bbd356ed01a7e9/xxhash-4.1.0-graalpy312-graalpy250_312_native-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:71e444112ff3207c51b5b499c1d61a75ebc4c08c6a763e0e250fe9565e05b62d", size = 45317, upload-time = "2026-11-09T13:49:05.86Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/a3/cb57b6c7d4ebd7553736dd88ef8b0dc2a82330f4eca57a11ba9250a5ca4f/xxhash-4.1.0-pp312-pypy312_pp80-macosx_11_0_arm64.whl", hash = "sha256:209ebf5566ae704a931782527a0143e7676d7fbc9a4df4ff91431730691aff0d", size = 34080, upload-time = "2026-11-09T13:49:06.325Z" },
     { url = "https://files.pythonhosted.org/packages/1e/aa/0dbefd42116b6bd2fc96cbcf7836ff6d4241b1fead407ced196a5cb9b7a8/xxhash-4.1.0-pp312-pypy312_pp80-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:149940775d6a279baed5d90f1166a6c549443a3d4e922b3d6ded8bc6f491aae1", size = 47870, upload-time = "2026-11-09T13:47:28.986Z" },
 ]
 
@@ -3029,6 +3136,8 @@ dependencies = [
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/75/16/e8be8e2fb175bbf41a0680381a319f1199fae256588241a2ac8677eafb49/yarl-1.25.1.tar.gz", hash = "sha256:03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7", size = 246245, upload-time = "2026-09-15T19:35:02.264Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/75/b3/cd32ac66ae622b854c2df0ac52106dda220d361b65a64fde7d5b3684aa3f/yarl-1.25.1-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:94d7aa6debf92a1dd14cb5280b083a764169a13cfb23a452111160274ed989f4", size = 144798, upload-time = "2026-09-15T19:31:01.821Z" },
+    { url = "https://files.pythonhosted.org/packages/be/dd/ee38aec8e09fdf957e50d4085453fbe202f56c6c3b4cf07b81cdb4f09ee9/yarl-1.25.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:e029648f9c951db30e98a7d7ec90835db88ec4b32820efe2a9bdc2287e032eb6", size = 104325, upload-time = "2026-09-15T19:31:06.338Z" },
     { url = "https://files.pythonhosted.org/packages/bc/7b/ca212cbe170ac8b96e45317ecbcf9c3c3ecf0cdec98d5b088a9c4088929b/yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:c6f117789d22dce188e5754e8bc65b7e6ebf8cb73963b9fa761f672a5883769d", size = 117050, upload-time = "2026-09-15T19:31:17.241Z" },
     { url = "https://files.pythonhosted.org/packages/05/79/ad94f93ca731bc9e44d321833ab96b82a4f9f5f63cf773f81a4aeea5ecc1/yarl-1.25.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:68782fdb4027b8d1eee25ec35e9a6db05e863b899eb0310b3a33b6c3fef55707", size = 117060, upload-time = "2026-09-15T19:31:31.367Z" },
     { url = "https://files.pythonhosted.org/packages/54/22/318c7980066769c6bcd9221ed2248294f5698811da099013098c670565ed/yarl-1.25.1-py3-none-any.whl", hash = "sha256:681c758b0490f9e96b78e5fa8e8dc6e648e9185bb6eaebe73183c33ea0c445f3", size = 63617, upload-time = "2026-09-15T19:34:59.616Z" },

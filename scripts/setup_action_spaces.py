@@ -10,7 +10,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-ENV_DIR = Path(__file__).resolve().parents[1] / "third_party" / "RL2Grid" / "env" # ../ is root
+ENV_DIR = Path(__file__).resolve().parents[1] / "third_party" / "RL2Grid" / "env"  # ../ is root
 
 
 def main(env_ids: list[str]) -> None:
@@ -28,4 +28,4 @@ def main(env_ids: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["bus14"]) # every script argument which are the streing env ids
+    main(sys.argv[1:] or ["bus14"])  # every script argument which are the streing env ids
