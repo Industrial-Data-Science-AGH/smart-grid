@@ -17,7 +17,7 @@ services:
       target: dev
     environment:
       SYNC_EXTRAS: ${SYNC_EXTRAS:---extra cpu-rl}   # :- then the default, which itself starts with -- (${var} is, instead of going with the default, sourced by .env file if it exist)
-    platform: linux/amd64          # the one supported platform (matches uv.lock's environments)
+    platform: linux/amd64          # supported container/runtime platform (macOS arm64 in uv.lock is for host dev tooling only)
     command: sleep infinity        # keeps the container alive for the dev container tool
     ports:
       - "127.0.0.1:8501:8501"      # host-local only; the server inside must listen on 0.0.0.0
