@@ -114,6 +114,40 @@ best practices/gotchas:
   - **`pyproject.toml`** – Python dependencies and project metadata (managed via `uv`)  
   - **`Dockerfile` / `docker-compose.yml`** (planned) – containerized development and execution environment
 
+## Running a PyTorch model on CPU, CUDA or MPS
+
+With a Torch extra installed, `core.device` selects CUDA first, then Apple MPS, then CPU.
+This example assumes you have created a matching `model` and an `inputs` tensor.
+
+```python
+import torch
+
+from core.device import load_checkpoint, resolve_device
+
+device = resolve_device()  # Use resolve_device("cpu") to force CPU.
+model = load_checkpoint(model, "weights.pt", device=device).eval()
+with torch.inference_mode():
+    predictions = model(inputs.to(device))
+```
+
+For an in-memory model, use `model.to(device)` directly. For a checkpoint containing
+several entries, pass the weights key, e.g. `state_key="model_state_dict"`. Loading
+restores the model weights only. Keep `allow_pickle=False` unless a trusted legacy
+checkpoint requires it.
+
+### Apple Silicon GPU (experimental)
+
+Run these commands in a native macOS terminal. The Linux devcontainer cannot use Metal.
+On macOS, the `cpu` extra installs the standard PyPI build of PyTorch with MPS support.
+
+```bash
+uv sync --locked --extra cpu
+uv run --no-sync python -c "from core.device import resolve_device; print(resolve_device())"
+```
+
+Expect `mps` on a supported Mac. Use `resolve_device("cpu")` if a model needs operations
+unavailable on MPS.
+
 ## **Contributing Guidelines**
 
 - **Commits:** Please follow the Conventional Commits specification for all commit messages.
