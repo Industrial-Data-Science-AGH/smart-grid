@@ -97,7 +97,7 @@ uv run --no-sync python -c "from core.device import resolve_device; print(resolv
 ```
 
 Expect `mps` on a supported Mac. Use `resolve_device("cpu")` if a model needs operations
-unavailable on MPS. The BF16 helper leaves MPS precision unchanged.
+unavailable on MPS.
 
 ### Running a PyTorch model on CPU, CUDA or MPS
 
@@ -107,18 +107,18 @@ This example assumes you have created a matching `model` and an `inputs` tensor.
 ```python
 import torch
 
-from core.device import bf16_autocast, load_checkpoint, resolve_device
+from core.device import load_checkpoint, resolve_device
 
 device = resolve_device()  # Use resolve_device("cpu") to force CPU.
 model = load_checkpoint(model, "weights.pt", device=device).eval()
-with torch.inference_mode(), bf16_autocast(device):
+with torch.inference_mode():
     predictions = model(inputs.to(device))
 ```
 
 For an in-memory model, use `model.to(device)` directly. For a checkpoint containing
 several entries, pass the weights key, e.g. `state_key="model_state_dict"`. Loading
 restores the model weights only. Keep `allow_pickle=False` unless a trusted legacy
-checkpoint requires it. Omit `bf16_autocast` to keep the model's original precision.
+checkpoint requires it.
 
 ## Project Structure
 

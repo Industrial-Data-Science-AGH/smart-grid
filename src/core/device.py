@@ -1,6 +1,5 @@
 """Optional PyTorch helpers for CPU, CUDA and Apple MPS training and inference."""
 
-from contextlib import nullcontext
 from pathlib import Path
 
 import torch
@@ -35,14 +34,3 @@ def load_checkpoint(
         state = state[state_key]
     model.load_state_dict(state)
     return model.to(target)
-
-
-def bf16_autocast(device: str | torch.device, *, enabled: bool = True):
-    """Use mixed precision only on CUDA devices with native BF16 support."""
-    target = resolve_device(device)
-    if not enabled or target.type != "cuda":
-        return nullcontext()
-    with torch.cuda.device(target):
-        if not torch.cuda.is_bf16_supported(including_emulation=False):
-            return nullcontext()
-    return torch.autocast("cuda", dtype=torch.bfloat16)

@@ -28,8 +28,7 @@ def test_cpu_inference(tmp_path):
     model = device.load_checkpoint(torch.nn.Linear(4, 2).eval(), path, device="cpu")
     assert not model.training
     inputs = torch.ones(1, 4)
-    with device.bf16_autocast("cpu"):
-        torch.testing.assert_close(model(inputs), source(inputs))
+    torch.testing.assert_close(model(inputs), source(inputs))
 
 
 def test_legacy_checkpoint_requires_explicit_opt_in(tmp_path):
@@ -59,12 +58,7 @@ def test_cpu_to_gpu_and_back(tmp_path, backend):
     assert model.weight.device.type == backend
 
     inputs = torch.ones(1, 4, device=backend)
-    with device.bf16_autocast(model.weight.device, enabled=False):
-        torch.testing.assert_close(model(inputs).cpu(), source(inputs.cpu()))
-    with device.bf16_autocast(model.weight.device):
-        output = model(inputs)
-    native = backend == "cuda" and torch.cuda.is_bf16_supported(including_emulation=False)
-    assert output.dtype == (torch.bfloat16 if native else torch.float32)
+    torch.testing.assert_close(model(inputs).cpu(), source(inputs.cpu()))
 
     torch.save(model.state_dict(), path)
     restored = device.load_checkpoint(torch.nn.Linear(4, 2), path, device="cpu")
