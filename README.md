@@ -16,7 +16,6 @@ This project builds a reinforcement learning (RL) agent to manage electric power
 - **Quickstart (Docker)**
 - **Project Structure**
 - **Contributing Guidelines**
-- **Experimental/Test Work**
 - **References**
 
 ## **Overview**
@@ -116,27 +115,9 @@ best practices/gotchas:
 
 ## **Contributing Guidelines**
 
-- **Commits:** Please follow the Conventional Commits specification for all commit messages.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for our branch/PR workflow, code quality rules (`ruff`, `pytest`, pre-commit hooks), `src/core/` vs `sandboxes/` conventions, and rules for working with `third_party/RL2Grid/`.
 
- Example: `feat(agent): add PPO baseline for top-5 grid`
-
- Quick cheatsheet:
-
-- `feat(...)`: a new feature
-- `fix(...)`: a bug fix
-- `docs(...)`: documentation only changes
-- `chore(...)`: build or tooling changes
-
-- **Branches:**
-  - `main`: stable code only.
-  - Feature branches: `feature/<short-descriptor>` (e.g., `feature/rl-agent-baseline`).
-  - Fix branches: `fix/<short-descriptor>`.
-
-- **Pull Requests:** Open a PR from your feature branch into `main`. Include a clear description and motivation.
-
-## **Experimental/Test Work**
-
-    Place transient or prototype code in `sandboxes/` (use descriptive subfolders, e.g., `sandboxes/grid_creation`, `sandboxes/public_grid2op_caseA`). Ensure each sandbox contains a short `README.md` describing purpose, entrypoint scripts, config file names, and any external references. Promote any stable or shared utilities back to `experiments/` or `agent/` once they are no longer experimental.
+For onboarding guides, study materials, and internal research notes, see the [Project Wiki](https://github.com/Industrial-Data-Science-AGH/smart-grid/wiki).
 
 ## **References**
 
