@@ -7,7 +7,6 @@ services:
   dev:
     environment:
       SYNC_EXTRAS: ${SYNC_EXTRAS:---extra cuda-rl}
-    shm_size: "4gb"
     deploy:
       resources:
         reservations:
