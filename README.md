@@ -95,6 +95,34 @@ best practices/gotchas:
 
     It’s cloned and run once per container creation, as `nonroot`, with no sudo and no prompts, so install user-level things only (`~/.local/bin`, `~/.bashrc`).
 
+### Optional NVIDIA GPU support
+
+The default dev container uses CPU dependencies. To enable CUDA, use a host with
+an NVIDIA GPU and configure Docker first.
+
+- **Linux** — Install the NVIDIA driver, then install and configure the
+  [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+  for Docker and restart the Docker daemon.
+- **Windows** — Use [Docker Desktop with the WSL 2 backend](https://docs.docker.com/desktop/features/gpu/),
+  an up-to-date WSL kernel and a Windows NVIDIA driver with WSL 2 support.
+
+In VS Code, select **Smart Grid (CUDA GPU)** when reopening the project in a
+Dev Container. The GPU profile defaults to `--extra cuda-rl`. A nonempty
+`SYNC_EXTRAS` in the shell or `.env` overrides this default.
+
+To launch the same profile from a terminal, run these commands from the repository root.
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d dev
+docker compose exec dev bash -c 'uv sync --locked $SYNC_EXTRAS && python scripts/setup_action_spaces.py'
+```
+
+With either setup, run the following from the host. The expected output is `True`.
+
+```bash
+docker compose exec dev python -c "import torch; print(torch.cuda.is_available())"
+```
+
 ## Project Structure
 
 - **`core/`** – main Python package with the project’s implementation  
