@@ -3,3 +3,6 @@
 
 # Exceptions: specific files that MUST be Windows-style (rare)
 *.{cmd,bat} text eol=crlf
+
+# Strip notebook outputs in sandboxes when staging
+sandboxes/**/*.ipynb filter=nbstripout
