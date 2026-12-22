@@ -97,51 +97,31 @@ best practices/gotchas:
 
 ### Optional NVIDIA GPU support
 
-On a host with GPU access enabled in Docker, select **Smart Grid (CUDA GPU)** in
-VS Code Dev Containers. The GPU configuration defaults to `--extra cuda-rl`.
-If you set `SYNC_EXTRAS` in `.env`, that value takes precedence.
+The default dev container uses CPU dependencies. To enable CUDA, use a host with
+an NVIDIA GPU and configure Docker first.
 
-To use the same setup from a terminal, run the following from the repository root.
+- **Linux** — Install the NVIDIA driver, then install and configure the
+  [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+  for Docker and restart the Docker daemon.
+- **Windows** — Use [Docker Desktop with the WSL 2 backend](https://docs.docker.com/desktop/features/gpu/),
+  an up-to-date WSL kernel and a Windows NVIDIA driver with WSL 2 support.
+
+In VS Code, select **Smart Grid (CUDA GPU)** when reopening the project in a
+Dev Container. The GPU profile defaults to `--extra cuda-rl`. A nonempty
+`SYNC_EXTRAS` in the shell or `.env` overrides this default.
+
+To launch the same profile from a terminal, run these commands from the repository root.
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d dev
 docker compose exec dev bash -c 'uv sync --locked $SYNC_EXTRAS && python scripts/setup_action_spaces.py'
-docker compose exec dev python -c "import torch; print(torch.cuda.get_device_name())"
 ```
 
-### Apple Silicon GPU (experimental)
-
-Run these commands in a native macOS terminal. The Linux devcontainer cannot use Metal.
-On macOS, the `cpu` extra installs the standard PyPI build of PyTorch with MPS support.
+With either setup, run the following from the host. The expected output is `True`.
 
 ```bash
-uv sync --locked --extra cpu
-uv run --no-sync python -c "from core.device import resolve_device; print(resolve_device())"
+docker compose exec dev python -c "import torch; print(torch.cuda.is_available())"
 ```
-
-Expect `mps` on a supported Mac. Use `resolve_device("cpu")` if a model needs operations
-unavailable on MPS.
-
-### Running a PyTorch model on CPU, CUDA or MPS
-
-With a Torch extra installed, `core.device` selects CUDA first, then Apple MPS, then CPU.
-This example assumes you have created a matching `model` and an `inputs` tensor.
-
-```python
-import torch
-
-from core.device import load_checkpoint, resolve_device
-
-device = resolve_device()  # Use resolve_device("cpu") to force CPU.
-model = load_checkpoint(model, "weights.pt", device=device).eval()
-with torch.inference_mode():
-    predictions = model(inputs.to(device))
-```
-
-For an in-memory model, use `model.to(device)` directly. For a checkpoint containing
-several entries, pass the weights key, e.g. `state_key="model_state_dict"`. Loading
-restores the model weights only. Keep `allow_pickle=False` unless a trusted legacy
-checkpoint requires it.
 
 ## Project Structure
 
