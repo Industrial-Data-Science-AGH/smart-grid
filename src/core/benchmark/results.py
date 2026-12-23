@@ -7,6 +7,7 @@ import numpy as np
 
 from .config import BenchmarkConfig
 
+
 def summarize(results: list[dict]) -> dict:
     if not results:
         raise ValueError("Cannot summarize empty results")
@@ -39,6 +40,7 @@ def summarize(results: list[dict]) -> dict:
         "mean_decision_ms": float(np.average(decision_ms, weights=steps)),
     }
 
+
 def get_git_commit() -> str:
     """Return the current repository commit hash."""
     return subprocess.check_output(
@@ -46,6 +48,7 @@ def get_git_commit() -> str:
         cwd=Path(__file__).resolve().parent,
         text=True,
     ).strip()
+
 
 def build_results(
     agent_name: str,
@@ -65,6 +68,7 @@ def build_results(
         "episodes": episodes,
     }
 
+
 def save_results(results: dict, path: str | Path) -> None:
     """Save benchmark results as a formatted JSON file."""
     path = Path(path)
@@ -78,4 +82,3 @@ def save_results(results: dict, path: str | Path) -> None:
     )
 
     path.write_text(content + "\n", encoding="utf-8")
-

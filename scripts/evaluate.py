@@ -9,9 +9,7 @@ from core.benchmark.results import build_results, save_results
 
 def parse_args() -> argparse.Namespace:
     """Parse command-line arguments for benchmark evaluation."""
-    parser = argparse.ArgumentParser(
-        description="Evaluate a Grid2Op agent on a frozen benchmark."
-    )
+    parser = argparse.ArgumentParser(description="Evaluate a Grid2Op agent on a frozen benchmark.")
 
     parser.add_argument(
         "--agent",

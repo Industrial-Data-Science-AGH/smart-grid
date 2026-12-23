@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from time import perf_counter_ns
 from typing import TYPE_CHECKING, Protocol
-from collections.abc import Callable
 
 import numpy as np
 
@@ -10,14 +10,14 @@ from .env import DEFAULT_OBS_ATTRS, load_bus14_actions
 
 if TYPE_CHECKING:
     from grid2op.Action import ActionSpace, BaseAction
-    from grid2op.Observation import ObservationSpace, BaseObservation
+    from grid2op.Observation import BaseObservation, ObservationSpace
 
 
 class Agent(Protocol):
     """Common interface for benchmark agents."""
 
-    def act(self, observation: BaseObservation) -> BaseAction:
-        ...
+    def act(self, observation: BaseObservation) -> BaseAction: ...
+
 
 class DoNothingAgent:
     """Baseline agent that always returns a no-op action."""
@@ -27,6 +27,7 @@ class DoNothingAgent:
 
     def act(self, observation: BaseObservation) -> BaseAction:
         return self.action_space({})
+
 
 class PolicyAgent:
     """Wrap a policy that maps flat observations to discrete action indices."""
@@ -70,10 +71,8 @@ class PolicyAgent:
 
             if np.any(obs_var < 0):
                 raise ValueError("Observation variance cannot be negative")
-            
-        if idle_threshold is not None and (
-            not np.isfinite(idle_threshold) or idle_threshold < 0
-        ):
+
+        if idle_threshold is not None and (not np.isfinite(idle_threshold) or idle_threshold < 0):
             raise ValueError("idle_threshold must be finite and non-negative")
 
         self.obs_mean = obs_mean
@@ -98,8 +97,8 @@ class PolicyAgent:
         ):
             raise ValueError(f"Invalid action index: {action_index}")
 
-
         return self.act_converter.from_gym(action_index)
+
 
 def timed_act(
     agent: Agent,

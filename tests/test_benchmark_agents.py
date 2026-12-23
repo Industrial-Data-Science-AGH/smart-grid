@@ -1,11 +1,12 @@
 from unittest.mock import Mock, patch
 
-import pytest
 import numpy as np
+import pytest
 
+from core.benchmark.agents import DoNothingAgent, PolicyAgent, timed_act
 from core.benchmark.config import DEFAULT_CONFIG, load_config
 from core.benchmark.env import make_env
-from core.benchmark.agents import DoNothingAgent, PolicyAgent, timed_act
+
 
 @pytest.fixture(scope="module")
 def env():
@@ -17,9 +18,11 @@ def env():
     with make_env("test", config) as environment:
         yield environment
 
+
 @pytest.fixture
 def observation(env):
     return env.reset()
+
 
 def test_do_nothing_agent():
     action_space = Mock()
@@ -55,6 +58,7 @@ def test_do_nothing_agent_with_grid2op(env):
 
     assert action == env.action_space({})
 
+
 def test_policy_agent_idle_threshold(env):
     policy = Mock()
 
@@ -73,6 +77,7 @@ def test_policy_agent_idle_threshold(env):
     policy.assert_not_called()
     assert action == env.action_space({})
 
+
 def test_policy_agent_threshold_boundary(env):
     observation = env.reset()
     policy = Mock(return_value=3)
@@ -88,6 +93,7 @@ def test_policy_agent_threshold_boundary(env):
 
     policy.assert_called_once()
     assert action == agent.act_converter.from_gym(3)
+
 
 def test_policy_agent_without_normalization(env):
     observation = env.reset()
@@ -107,6 +113,7 @@ def test_policy_agent_without_normalization(env):
     actual = policy.call_args.args[0]
     np.testing.assert_allclose(actual, observation.rho)
 
+
 def test_policy_agent_with_normalization(env):
     observation = env.reset()
     policy = Mock(return_value=3)
@@ -115,7 +122,7 @@ def test_policy_agent_with_normalization(env):
 
     obs_mean = np.arange(n, dtype=float)
     obs_std = np.arange(1, n + 1, dtype=float)
-    obs_var = obs_std ** 2
+    obs_var = obs_std**2
 
     agent = PolicyAgent(
         policy=policy,
@@ -134,6 +141,7 @@ def test_policy_agent_with_normalization(env):
     expected = (observation.rho - obs_mean) / obs_std
 
     np.testing.assert_allclose(actual, expected)
+
 
 @pytest.mark.parametrize(
     "obs_mean, obs_var, error",
@@ -160,6 +168,7 @@ def test_invalid_normalization(env, obs_mean, obs_var, error):
             obs_var=obs_var,
         )
 
+
 @pytest.mark.parametrize(
     "threshold",
     [-0.1, np.inf, -np.inf, np.nan],
@@ -172,6 +181,7 @@ def test_invalid_idle_threshold(env, threshold):
             action_space=env.action_space,
             idle_threshold=threshold,
         )
+
 
 def test_zero_variance(env):
     observation = env.reset()

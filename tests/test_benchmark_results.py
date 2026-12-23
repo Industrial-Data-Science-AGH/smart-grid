@@ -7,6 +7,7 @@ import pytest
 from core.benchmark.config import DEFAULT_CONFIG, load_config
 from core.benchmark.results import build_results, save_results, summarize
 
+
 def test_summarize():
     results = [
         {
@@ -89,6 +90,7 @@ def test_summarize_zero_steps():
 
     with pytest.raises(ValueError, match="zero total steps"):
         summarize(results)
+
 
 @pytest.fixture
 def episodes():

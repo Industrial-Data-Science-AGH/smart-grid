@@ -1,16 +1,17 @@
 from __future__ import annotations
 
+from collections.abc import Callable
+from typing import TYPE_CHECKING
+
 from .agents import Agent, timed_act
 from .config import BenchmarkConfig
 from .env import make_env
-
-from collections.abc import Callable
-from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from grid2op.Environment import BaseEnv
 
 RISK_THRESHOLD = 0.95
+
 
 def run_episode(
     env: BaseEnv,
@@ -18,7 +19,7 @@ def run_episode(
     scenario: str,
     env_seed: int,
 ) -> dict:
-    
+
     env.set_id(scenario)
     env.seed(env_seed)
 
@@ -57,12 +58,13 @@ def run_episode(
         "env_seed": env_seed,
         "steps_survived": steps,
         "max_steps": max_steps,
-        "survival": steps/max_steps,
+        "survival": steps / max_steps,
         "risk_steps": risk_steps,
         "actions_taken": actions_taken,
         "illegal_actions": illegal_actions,
-        "mean_decision_ms": total_decision_ms / steps
+        "mean_decision_ms": total_decision_ms / steps,
     }
+
 
 def evaluate(make_agent: Callable[[BaseEnv], Agent], config: BenchmarkConfig) -> list[dict]:
     results = []
@@ -75,4 +77,3 @@ def evaluate(make_agent: Callable[[BaseEnv], Agent], config: BenchmarkConfig) ->
                 results.append(run_episode(env, agent, scenario, env_seed))
 
     return results
-

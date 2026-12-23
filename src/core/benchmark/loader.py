@@ -8,9 +8,9 @@ from typing import TYPE_CHECKING
 
 from .agents import Agent, DoNothingAgent
 
-
 if TYPE_CHECKING:
     from grid2op.Environment import BaseEnv
+
 
 def load_agent(spec: str) -> Callable[[BaseEnv], Agent]:
     """Load a built-in agent or a factory from path/to/agent.py:make_agent."""

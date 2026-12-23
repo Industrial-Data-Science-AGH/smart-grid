@@ -5,13 +5,6 @@ import pytest
 from core.benchmark.agents import DoNothingAgent
 from core.benchmark.loader import load_agent
 
-from unittest.mock import Mock
-
-import pytest
-
-from core.benchmark.agents import DoNothingAgent
-from core.benchmark.loader import load_agent
-
 
 def test_load_do_nothing_agent():
     env = Mock()

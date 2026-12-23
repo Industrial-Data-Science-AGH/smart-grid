@@ -11,9 +11,11 @@ from core.benchmark.config import DEFAULT_CONFIG
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "evaluate.py"
 CI_CONFIG = DEFAULT_CONFIG.with_name("bus14-stressed-ci.json")
 
+
 def run_cli(monkeypatch, *args):
     monkeypatch.setattr(sys, "argv", [str(SCRIPT), *args])
     runpy.run_path(str(SCRIPT), run_name="__main__")
+
 
 def test_cli_help(monkeypatch, capsys):
     with pytest.raises(SystemExit) as exc:
@@ -27,6 +29,7 @@ def test_cli_help(monkeypatch, capsys):
     assert "--name" in output
     assert "--benchmark" in output
     assert "--out" in output
+
 
 @pytest.mark.parametrize(
     "args, missing",
@@ -45,6 +48,7 @@ def test_cli_missing_arguments(monkeypatch, capsys, args, missing):
     error = capsys.readouterr().err
     assert missing in error
 
+
 def test_cli_default_benchmark(monkeypatch, tmp_path):
     output = tmp_path / "results.json"
 
@@ -59,9 +63,12 @@ def test_cli_default_benchmark(monkeypatch, tmp_path):
 
         run_cli(
             monkeypatch,
-            "--agent", "do-nothing",
-            "--name", "baseline",
-            "--out", str(output),
+            "--agent",
+            "do-nothing",
+            "--name",
+            "baseline",
+            "--out",
+            str(output),
         )
 
     mock_config.assert_called_once_with(None)
@@ -80,6 +87,7 @@ def test_cli_default_benchmark(monkeypatch, tmp_path):
 
     mock_save.assert_called_once_with(mock_build.return_value, output)
 
+
 def test_cli_do_nothing(monkeypatch, tmp_path):
     pytest.importorskip("grid2op")
     pytest.importorskip("lightsim2grid")
@@ -88,10 +96,14 @@ def test_cli_do_nothing(monkeypatch, tmp_path):
 
     run_cli(
         monkeypatch,
-        "--agent", "do-nothing",
-        "--name", "do-nothing",
-        "--benchmark", str(CI_CONFIG),
-        "--out", str(output),
+        "--agent",
+        "do-nothing",
+        "--name",
+        "do-nothing",
+        "--benchmark",
+        str(CI_CONFIG),
+        "--out",
+        str(output),
     )
 
     assert output.is_file()
@@ -110,6 +122,7 @@ def test_cli_do_nothing(monkeypatch, tmp_path):
     assert results["summary"]["episodes"] == 1
     assert results["summary"]["total_actions_taken"] == 0
     assert results["summary"]["total_illegal_actions"] == 0
+
 
 def test_cli_external_agent(monkeypatch, tmp_path):
     pytest.importorskip("grid2op")
@@ -132,10 +145,14 @@ def test_cli_external_agent(monkeypatch, tmp_path):
 
     run_cli(
         monkeypatch,
-        "--agent", f"{agent_file}:make_agent",
-        "--name", "custom-agent",
-        "--benchmark", str(CI_CONFIG),
-        "--out", str(output),
+        "--agent",
+        f"{agent_file}:make_agent",
+        "--name",
+        "custom-agent",
+        "--benchmark",
+        str(CI_CONFIG),
+        "--out",
+        str(output),
     )
 
     assert output.is_file()
@@ -145,4 +162,3 @@ def test_cli_external_agent(monkeypatch, tmp_path):
     assert results["agent"] == "custom-agent"
     assert len(results["episodes"]) == 1
     assert results["summary"]["total_actions_taken"] == 0
-

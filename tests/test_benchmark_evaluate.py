@@ -1,13 +1,14 @@
-from unittest.mock import Mock, patch, call
+import json
+from unittest.mock import Mock, call, patch
 
 import numpy as np
 import pytest
-import json
 
-from core.benchmark.evaluate import evaluate, run_episode
-from core.benchmark.results import summarize
 from core.benchmark.agents import DoNothingAgent
 from core.benchmark.config import DEFAULT_CONFIG, load_config
+from core.benchmark.evaluate import evaluate, run_episode
+from core.benchmark.results import summarize
+
 
 @pytest.fixture
 def env():
@@ -17,10 +18,12 @@ def env():
 
     return environment
 
+
 def make_observation(rho):
     observation = Mock()
     observation.rho = np.array(rho)
     return observation
+
 
 def test_run_episode(env):
     agent = Mock()
@@ -56,7 +59,6 @@ def test_run_episode(env):
     ):
         result = run_episode(env, agent, "0002", 42)
 
-
     env.set_id.assert_called_once_with("0002")
     env.seed.assert_called_once_with(42)
     env.reset.assert_called_once()
@@ -73,6 +75,7 @@ def test_run_episode(env):
     assert result["actions_taken"] == 3
     assert result["illegal_actions"] == 1
     assert result["mean_decision_ms"] == 2.5
+
 
 def test_run_episode_without_agent_reset(env):
     agent = Mock(spec=["act"])
@@ -95,6 +98,7 @@ def test_run_episode_without_agent_reset(env):
     assert result["actions_taken"] == 0
     assert result["illegal_actions"] == 0
     assert result["risk_steps"] == 0
+
 
 def test_evaluate():
     config = Mock()
@@ -138,6 +142,7 @@ def test_evaluate():
     ]
 
     mock_make_env.return_value.__exit__.assert_called_once()
+
 
 def test_evaluate_with_grid2op():
     pytest.importorskip("grid2op")
