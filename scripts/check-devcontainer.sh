@@ -10,7 +10,7 @@ echo "user=$(whoami) uid=$(id -u) arch=$(uname -m) os=$(. /etc/os-release; echo 
 echo "extras='${SYNC_EXTRAS:-}' python=$(python --version 2>&1) uv=$(uv --version 2>&1)"
 
 check "running as nonroot"            '[ "$(whoami)" = nonroot ]'
-check "x86_64 (lockfile platform)"    '[ "$(uname -m)" = x86_64 ]'
+check "x86_64 (container platform)"   '[ "$(uname -m)" = x86_64 ]'
 check "uv on PATH"                    'command -v uv'
 check "git on PATH"                   'command -v git'
 check "SYNC_EXTRAS set"               '[ -n "${SYNC_EXTRAS:-}" ]'
